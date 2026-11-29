@@ -94,6 +94,7 @@ h1 span{color:var(--rope)}
 .seg button[aria-pressed="true"]{background:var(--lake);color:#fff}
 .totals{padding:0 20px;color:var(--muted);font-size:14px}
 .totals strong{color:var(--snow);font-size:16px}
+.nowrap{white-space:nowrap}
 .days{display:grid;gap:8px;padding:14px 20px 20px;overflow-x:auto}
 .day{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:96px}
 .day .dn{font:700 18px/1 var(--display)}
@@ -123,9 +124,12 @@ footer{font-size:13px;color:var(--muted);padding-block:0 32px}
   <div class="wrap">
     <div>
       <h1>Inland Ski <span>Report</span></h1>
-      <p class="sub">Ski areas of Eastern Washington and North Idaho: conditions, forecasts, cams and roads</p>
+      <p class="sub">Ski areas of Eastern Washington, North Idaho and the Tetons: conditions, forecasts, cams and roads</p>
     </div>
     <div class="controls">
+      <label for="region">Region
+        <select id="region"><option value="all">All areas</option><option value="inw">E. Washington &amp; N. Idaho</option><option value="tetons">Tetons</option></select>
+      </label>
       <label for="from">Distance from
         <select id="from"></select>
       </label>
@@ -150,7 +154,7 @@ footer{font-size:13px;color:var(--muted);padding-block:0 32px}
   <section class="board" id="board" aria-live="polite"></section>
 </main>
 <footer class="wrap">
-  Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> model forecast at the chosen elevation, not resort-reported snow totals. Check each area's site for official lift and grooming reports. Basemap © Esri and contributors. Distances are straight-line miles.
+  Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> model forecast at the chosen elevation, not resort-reported snow totals. Snowfall uses the National Weather Service forecasters' snow forecast for each day it covers. Other days use a weighted blend of four models (National Blend, European, Canadian, GFS), with rain separated out by wet-bulb temperature and wetter, denser snow near freezing. Check each area's site for official lift and grooming reports. Basemap © Esri and contributors. Distances are straight-line miles.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -160,6 +164,7 @@ const WSDOT_MAP=['WSDOT travel map','https://wsdot.com/travel/real-time/map/'];
 const WSDOT_PASS=['WSDOT mountain passes','https://wsdot.com/travel/real-time/mountainpasses'];
 const ID511=['Idaho 511','https://511.idaho.gov/'];
 const MT511=['Montana 511','https://www.511mt.net/'];
+const WY511=['Wyoming 511 (WYDOT)','https://www.wyoroad.info/'];
 const AREAS=[
  {id:'mtspokane',name:'Mt. Spokane',state:'WA',lat:47.9216,lon:-117.0960,base:3818,top:5883,site:'https://mtspokane.com',cams:'https://mtspokane.com/webcams',
   route:'US 2 / US 395 north of Spokane, then SR 206 (Mt. Spokane Park Dr). Upper park road is steep; carry chains.',roads:[WSDOT_MAP]},
@@ -181,8 +186,93 @@ const AREAS=[
   route:'I-90 exit 49 at Kellogg; gondola from the base village. Watch Fourth of July Pass.',roads:[ID511,WSDOT_MAP]},
  {id:'lookout',name:'Lookout Pass',state:'ID',lat:47.4560,lon:-115.6970,base:4150,top:5650,site:'https://skilookout.com',cams:'https://skilookout.com/webcams/',
   route:'I-90 exit 0 at the Idaho / Montana line, on Lookout Pass itself.',roads:[ID511,MT511]},
+ {id:'jackson',name:'Jackson Hole',state:'WY',lat:43.5875,lon:-110.8279,base:6311,top:10450,site:'https://www.jacksonhole.com',cams:null,
+  route:'From Jackson, WY 22 west then WY 390 (Moose-Wilson Rd) 12 miles to Teton Village. From Idaho, WY 22 over Teton Pass: 10% grades and frequent storm closures.',roads:[WY511,ID511]},
+ {id:'snowking',name:'Snow King',state:'WY',lat:43.4705,lon:-110.7563,base:6237,top:7808,site:'https://snowkingmountain.com',cams:null,
+  route:'In the town of Jackson, six blocks south of the Town Square on Cache St.',roads:[WY511]},
+ {id:'targhee',name:'Grand Targhee',state:'WY',lat:43.7887,lon:-110.9583,base:7851,top:9920,site:'https://www.grandtarghee.com',cams:'https://www.grandtarghee.com/mountain/reports-hours/webcams',
+  route:'ID 33 to Driggs, then Ski Hill Rd east through Alta, WY (12 miles, steep). From Jackson, WY 22 over Teton Pass.',roads:[ID511,WY511]},
 ];
-const TOWNS=[['Spokane',47.6588,-117.4260],['Coeur d\'Alene',47.6777,-116.7805],['Sandpoint',48.2766,-116.5535],['Moscow / Pullman',46.7300,-117.1000],['Lewiston',46.4165,-117.0177],['Tri-Cities',46.2396,-119.1006],['Walla Walla',46.0646,-118.3430],['Wenatchee',47.4235,-120.3103],['Omak',48.4110,-119.5276],['Seattle',47.6062,-122.3321]];
+const TOWNS=[['Spokane',47.6588,-117.4260],['Coeur d\'Alene',47.6777,-116.7805],['Sandpoint',48.2766,-116.5535],['Moscow / Pullman',46.7300,-117.1000],['Lewiston',46.4165,-117.0177],['Tri-Cities',46.2396,-119.1006],['Walla Walla',46.0646,-118.3430],['Wenatchee',47.4235,-120.3103],['Omak',48.4110,-119.5276],['Seattle',47.6062,-122.3321],['Idaho Falls',43.4917,-112.0339],['Driggs',43.7230,-111.1110],['Jackson',43.4799,-110.7624]];
+const STATES={WA:'Washington',ID:'Idaho',WY:'Wyoming'};
+const GROUPS=[['WA','Eastern Washington'],['ID','North Idaho'],['WY','Tetons, Wyoming']];
+const REGIONS={all:null,inw:['WA','ID'],tetons:['WY']};
+const inRegion=a=>{const r=REGIONS[$('#region').value];return !r||r.includes(a.state);};
+
+/* ---------- realistic snowfall ----------
+   Raw model "snowfall" assumes all precipitation is snow at a fixed ratio, which badly overshoots
+   near-freezing storms (common at Mt. Spokane, 49N, Bluewood). Instead, for each of four models:
+   precipitation at the chosen elevation -> rain/snow split by wet-bulb temperature ->
+   snow-to-liquid ratio by air temperature; then take the median across models. */
+/* weights: NBM is bias-corrected (the NWS starting point); GFS precipitation runs notably wet here */
+const MODELS=[['ncep_nbm_conus','NBM',0.4],['ecmwf_ifs025','ECMWF',0.3],['gem_seamless','GEM',0.2],['gfs_seamless','GFS',0.1]];
+function wetBulbF(tF,rh){const t=(tF-32)/1.8;
+  const tw=t*Math.atan(0.151977*Math.sqrt(rh+8.313659))+Math.atan(t+rh)-Math.atan(rh-1.676331)+0.00391838*rh**1.5*Math.atan(0.023101*rh)-4.686035;
+  return tw*1.8+32;}
+const snowRatio=tF=>tF>=32?5:tF>=30?7:tF>=26?9:tF>=20?11:tF>=10?13:12;
+function snowFromHour(tF,rh,pIn){ if(!pIn||pIn<=0) return 0;
+  const tw=rh==null?tF:wetBulbF(tF,rh), f=tw<=30?1:tw>=33.5?0:(33.5-tw)/3.5;
+  return pIn*f*snowRatio(tF);}
+const median=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null;};
+function consensus(s,hourKey){
+  const h=s.hourly,u=s.hourly_units||{},hi=h.time.indexOf(hourKey),per={},past={};
+  for(const [id] of MODELS){
+    const T=h['temperature_2m_'+id],R=h['relative_humidity_2m_'+id],P=h['precipitation_'+id]; if(!T||!P) continue;
+    const day={},bad={}; let p24=0,ok24=hi>=0;
+    h.time.forEach((t,k)=>{const dt=t.slice(0,10), in24=hi>=0&&k>hi-24&&k<=hi;
+      if(T[k]==null||P[k]==null){bad[dt]=true;if(in24)ok24=false;return;}
+      const sn=snowFromHour(T[k],R?R[k]:null,toIn(P[k],u['precipitation_'+id]||'inch'));
+      day[dt]=(day[dt]||0)+sn; if(in24)p24+=sn;});
+    Object.keys(bad).forEach(dt=>delete day[dt]);
+    if(Object.keys(day).length){per[id]=day; if(ok24)past[id]=p24;}
+  }
+  const ids=Object.keys(per); if(!ids.length) return null;
+  const byDay={};
+  const W=Object.fromEntries(MODELS.map(m=>[m[0],m[2]]));
+  const wmean=pairs=>{const w=pairs.reduce((s,[i])=>s+W[i],0);return w?pairs.reduce((s,[i,v])=>s+W[i]*v,0)/w:null;};
+  new Set(h.time.map(t=>t.slice(0,10))).forEach(dt=>{const pr=ids.filter(i=>per[i][dt]!=null).map(i=>[i,per[i][dt]]);
+    if(pr.length) byDay[dt]={med:wmean(pr),min:Math.min(...pr.map(p=>p[1])),max:Math.max(...pr.map(p=>p[1]))};});
+  return {per,byDay,past24:wmean(Object.entries(past))};
+}
+function snowRange(d,n){ if(!d.per) return null;
+  const dates=d.days.slice(0,n).map(x=>x.date);
+  const tot=Object.values(d.per).map(m=>dates.every(dt=>m[dt]!=null)?dates.reduce((s,dt)=>s+m[dt],0):null).filter(v=>v!=null);
+  return tot.length>1?{min:Math.min(...tot),max:Math.max(...tot)}:null;}
+function dayLabel(code,snow){
+  if([71,73,75,85,86].includes(code)&&snow!=null){
+    if(snow<0.1) return 'Flurries possible';
+    if(snow<1) return code>=85?'Snow showers':'Light snow';
+    if(snow<4) return code>=85?'Snow showers':'Snow';
+    return 'Heavy snow';}
+  if(snow!=null&&snow>=0.5){
+    if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)) return 'Rain and snow';
+    return snow>=4?'Heavy snow':snow>=1?'Snow':'Light snow';}
+  return WMO[code]||'—';}
+
+/* ---------- National Weather Service cross-check (selected area only) ---------- */
+const nws={};
+async function loadNws(a){
+  nws[a.id]={loading:true};
+  try{
+    const j=async u=>{const r=await fetch(u,{headers:{Accept:'application/geo+json'}});if(!r.ok)throw new Error(r.status);return r.json();};
+    const p=await j(`https://api.weather.gov/points/${a.lat.toFixed(4)},${a.lon.toFixed(4)}`);
+    const g=await j(p.properties.forecastGridData), tz=p.properties.timeZone, byDay={};
+    for(const v of g.properties.snowfallAmount.values){ if(v.value==null) continue;
+      const dt=new Date(v.validTime.split('/')[0]).toLocaleDateString('en-CA',{timeZone:tz});
+      byDay[dt]=(byDay[dt]||0)+v.value/25.4; }
+    nws[a.id]={byDay,elevFt:g.properties.elevation.value*3.281};
+  }catch(e){nws[a.id]={error:true};}
+  applyNws(a.id); scheduleRender();
+}
+/* Use the NWS forecaster snowfall for each day it covers; the model blend fills the rest. */
+function applyNws(id){
+  const d=data[id], w=nws[id]; if(!d) return;
+  d.days.forEach(x=>{ if(w&&w.byDay&&x.date in w.byDay){x.snow=w.byDay[x.date];x.src='nws';} else {x.snow=x.modelSnow;x.src='models';} });
+  const sum=n=>d.days.slice(0,n).reduce((s,x)=>s+(x.snow||0),0);
+  d.snow3=sum(3); d.snow7=sum(7);
+}
+let renderQueued=false;
+function scheduleRender(){ if(renderQueued) return; renderQueued=true; setTimeout(()=>{renderQueued=false;renderList();renderBoard();},150); }
 const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Rain showers',81:'Rain showers',82:'Heavy showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunder + hail',99:'Thunder + hail'};
 const DIRS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 const $=s=>document.querySelector(s);
@@ -195,6 +285,7 @@ let data={}, selected=store.get('sel')||'mtspokane', range=store.get('range')||'
 $('#from').innerHTML=TOWNS.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join('')+'<option value="me" hidden>My location</option>';
 $('#from').value=store.get('from')||'0';
 $('#elev').value=store.get('elev')||'mid';
+$('#region').value=store.get('region')||'all';
 $('#sort').value=store.get('sort')||'dist';
 if(!AREAS.some(a=>a.id===selected)) selected='mtspokane';
 function setOrigin(){const v=$('#from').value; if(v!=='me'){const t=TOWNS[+v]; origin={name:t[0],lat:t[1],lon:t[2]};}}
@@ -221,33 +312,48 @@ async function load(){
     daily:'weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max',
     temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:'auto',forecast_days:'7',past_days:'1'});
   try{
-    const r=await fetch('https://api.open-meteo.com/v1/forecast?'+p);
+    const base='https://api.open-meteo.com/v1/forecast?';
+    const sp=new URLSearchParams({latitude:p.get('latitude'),longitude:p.get('longitude'),elevation:p.get('elevation'),
+      hourly:'temperature_2m,relative_humidity_2m,precipitation',models:MODELS.map(m=>m[0]).join(','),
+      temperature_unit:'fahrenheit',precipitation_unit:'inch',timezone:'auto',forecast_days:'7',past_days:'1'});
+    const [r,rs]=await Promise.all([fetch(base+p),fetch(base+sp).catch(()=>null)]);
     if(!r.ok) throw new Error('HTTP '+r.status);
     let j=await r.json(); if(!Array.isArray(j)) j=[j];
-    j.forEach((d,i)=>data[AREAS[i].id]=digest(d));
-    const t=new Date();
-    $('#status').textContent=`Updated ${t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · forecasts at ${$('#elev').selectedOptions[0].text.toLowerCase()} elevation`;
+    let js=null; if(rs&&rs.ok){js=await rs.json(); if(!Array.isArray(js)) js=[js];}
+    j.forEach((d,i)=>{const id=AREAS[i].id; data[id]=digest(d,js&&js[i]); applyNws(id);});
+    AREAS.forEach(a=>{ if(!nws[a.id]||nws[a.id].error) loadNws(a); });
+    const t=new Date(), blended=AREAS.every(a=>data[a.id].blend);
+    $('#status').textContent=`Updated ${t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · forecasts at ${$('#elev').selectedOptions[0].text.toLowerCase()} elevation · `+
+      (blended?'snow from NWS forecasts and a 4-model blend':'model blend unavailable for some areas; those show raw model snowfall, which runs high');
   }catch(e){
     $('#status').className='status err';
     $('#status').textContent='Could not reach the Open-Meteo forecast service ('+e.message+'). Check your connection, then press Refresh.';
   }
   render();
 }
-function digest(d){
+function digest(d,s){
   const c=d.current, h=d.hourly, dl=d.daily, hu=d.hourly_units, du=d.daily_units, cu=d.current_units;
   const hourKey=c.time.slice(0,13)+':00'; let hi=h.time.indexOf(hourKey); if(hi<0) hi=h.time.findIndex(t=>t>c.time)-1;
   let past24=0; for(let k=Math.max(0,hi-23);k<=hi;k++) past24+=toIn(h.snowfall[k]||0,hu.snowfall);
   const today=c.time.slice(0,10); let di=dl.time.indexOf(today); if(di<0) di=0;
   const days=dl.time.slice(di,di+7).map((t,k)=>({date:t,code:dl.weather_code[di+k],hi:dl.temperature_2m_max[di+k],lo:dl.temperature_2m_min[di+k],
     snow:toIn(dl.snowfall_sum[di+k],du.snowfall_sum),pop:dl.precipitation_probability_max[di+k],wind:dl.wind_speed_10m_max[di+k],gust:dl.wind_gusts_10m_max[di+k]}));
+  let blend=null;
+  if(s){ try{ blend=consensus(s,hourKey); }catch(e){ blend=null; } }
+  if(blend){
+    days.forEach(x=>{const v=blend.byDay[x.date]; if(v){x.snow=v.med;x.sMin=v.min;x.sMax=v.max;}});
+    if(blend.past24!=null) past24=blend.past24;
+  }
+  days.forEach(x=>{x.modelSnow=x.snow;x.src='models';});
   const sum=n=>days.slice(0,n).reduce((s,x)=>s+(x.snow||0),0);
-  return {temp:c.temperature_2m,feels:c.apparent_temperature,code:c.weather_code,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,dir:c.wind_direction_10m,
+  return {blend:!!blend,per:blend?blend.per:null,modelSnow3:sum(3),modelSnow7:sum(7),temp:c.temperature_2m,feels:c.apparent_temperature,code:c.weather_code,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,dir:c.wind_direction_10m,
     rh:c.relative_humidity_2m,snowNow:toIn(c.snowfall,cu.snowfall),past24,depth:toIn(h.snow_depth[hi],hu.snow_depth),
     freeze:toFt(h.freezing_level_height[hi],hu.freezing_level_height),days,snow3:sum(3),snow7:sum(7),elev:d.elevation*3.281};
 }
 
 /* ---------- map ---------- */
-const map=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile}).fitBounds([[45.9,-121.0],[48.75,-115.5]]);
+const map=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile});
+function fitRegion(){map.fitBounds(AREAS.filter(inRegion).map(a=>[a.lat,a.lon]),{padding:[36,36],maxZoom:10});}
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,
   attribution:'Tiles &copy; Esri, HERE, Garmin, USGS, OpenStreetMap contributors'}).addTo(map);
 let originMarker=null;
@@ -266,7 +372,7 @@ function drawMap(){
 /* ---------- list ---------- */
 function renderList(){
   const s=$('#sort').value;
-  const rows=AREAS.map(a=>({a,d:data[a.id],mi:miles(origin,a)}));
+  const rows=AREAS.filter(inRegion).map(a=>({a,d:data[a.id],mi:miles(origin,a)}));
   const key={dist:r=>r.mi,snow3:r=>-(r.d?.snow3||0),snow7:r=>-(r.d?.snow7||0),name:r=>r.a.name}[s];
   rows.sort((x,y)=>{const p=key(x),q=key(y);return typeof p==='string'?p.localeCompare(q):p-q;});
   const card=({a,d,mi})=>`<button class="card" type="button" data-id="${a.id}" aria-pressed="${a.id===selected}">
@@ -274,7 +380,7 @@ function renderList(){
      <span class="meta">${Math.round(mi)} mi · ${d?esc(WMO[d.code]||'—'):'—'} · ${d?esc(Math.round(d.wind))+' mph':''}</span>
      <span class="t">${d?esc(deg(d.temp)):'–'}<small>${d?esc(fmtIn(d.snow3))+' next 3 days':''}</small></span></button>`;
   const html=s==='dist'||s==='name'
-    ? [['WA','Eastern Washington'],['ID','North Idaho']].map(([st,lab])=>`<div class="group">${lab}</div>`+rows.filter(r=>r.a.state===st).map(card).join('')).join('')
+    ? GROUPS.filter(([st])=>rows.some(r=>r.a.state===st)).map(([st,lab])=>`<div class="group">${lab}</div>`+rows.filter(r=>r.a.state===st).map(card).join('')).join('')
     : rows.map(card).join('');
   $('#list').innerHTML=html;
 }
@@ -283,12 +389,12 @@ function renderList(){
 function renderBoard(){
   const a=AREAS.find(x=>x.id===selected), d=data[a.id], mi=miles(origin,a);
   const dirs=`https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`+`&origin=${origin.lat.toFixed(4)},${origin.lon.toFixed(4)}`;
-  const nws=`https://forecast.weather.gov/MapClick.php?lat=${a.lat}&lon=${a.lon}`;
+  const nwsUrl=`https://forecast.weather.gov/MapClick.php?lat=${a.lat}&lon=${a.lon}`;
   const links=[
     a.cams?`<a class="primary" href="${a.cams}" target="_blank" rel="noopener">Webcams</a>`:`<a class="primary" href="${a.site}" target="_blank" rel="noopener" title="This area has no dedicated webcam page; cams and reports are on its site">Webcams &amp; report</a>`,
     `<a href="${a.site}" target="_blank" rel="noopener">Resort site</a>`,
     ...a.roads.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`),
-    `<a href="${nws}" target="_blank" rel="noopener">NWS forecast</a>`,
+    `<a href="${nwsUrl}" target="_blank" rel="noopener">NWS forecast</a>`,
     `<a href="${dirs}" target="_blank" rel="noopener">Directions</a>`].join('');
   let body='';
   if(d){
@@ -301,15 +407,22 @@ function renderBoard(){
       <div class="stats">${stats.map(([k,v])=>`<div class="stat"><span>${k}</span><strong>${esc(v)}</strong></div>`).join('')}</div></div>
     <div class="fc-head"><h3>${n}-day forecast</h3>
       <div class="seg" role="group" aria-label="Forecast length"><button type="button" data-range="3" aria-pressed="${n===3}">3 days</button><button type="button" data-range="7" aria-pressed="${n===7}">7 days</button></div></div>
-    <div class="totals">Expected snowfall: <strong>${esc(fmtIn(n===3?d.snow3:d.snow7))}</strong> over ${n} days</div>
+    <div class="totals">${(()=>{
+      const rg=snowRange(d,n), w=nws[a.id], k=days.filter(x=>x.src==='nws').length;
+      let line=`Expected snowfall: <strong>${esc(fmtIn(n===3?d.snow3:d.snow7))}</strong> over ${n} days · `;
+      line+= k===n?`National Weather Service forecast <span class="nowrap">(grid at ${Math.round(w.elevFt/100)*100} ft)</span>`
+           : k? `National Weather Service for ${k} day${k>1?'s':''}, model blend after`
+           : w&&w.loading?'model blend (checking the National Weather Service…)':'model blend';
+      line+=`<br>Model blend alone: ${esc(fmtIn(n===3?d.modelSnow3:d.modelSnow7))}`+(rg?` <span class="nowrap">(individual models ${esc(fmtIn(rg.min))}–${esc(fmtIn(rg.max))})</span>`:'');
+      return line+(d.blend?'':'<br>Model blend unavailable; model figures are raw snowfall, which tends to run high.');})()}</div>
     <div class="days" style="grid-template-columns:repeat(${n},minmax(96px,1fr))">${days.map((x,k)=>{const dt=new Date(x.date+'T12:00');
       return `<div class="day"><div class="dn">${k===0?'Today':dt.toLocaleDateString([], {weekday:'short'})}</div><div class="dd">${dt.toLocaleDateString([], {month:'short',day:'numeric'})}</div>
-      <div class="wx">${esc(WMO[x.code]||'—')}</div><div class="hl"><span class="hi">${esc(deg(x.hi))}</span> / <span class="lo">${esc(deg(x.lo))}</span></div>
+      <div class="wx">${esc(dayLabel(x.code,x.snow))}</div><div class="hl"><span class="hi">${esc(deg(x.hi))}</span> / <span class="lo">${esc(deg(x.lo))}</span></div>
       <div class="bar" title="${esc(fmtIn(x.snow))} snow"><i style="height:${Math.min(100,(x.snow||0)/max*100).toFixed(0)}%"></i></div>
-      <div class="sn">${esc(fmtIn(x.snow))}</div><div class="sm">${esc(x.pop??'–')}% precip<br>Wind ${esc(Math.round(x.wind))}, gusts ${esc(Math.round(x.gust))}</div></div>`}).join('')}</div>`;
+      <div class="sn">${esc(fmtIn(x.snow))}</div><div class="sm">${x.src==='nws'?'NWS':'Model blend'}${x.src==='models'&&x.sMax!=null&&x.sMax-x.sMin>=0.5?` · range ${esc(fmtIn(x.sMin))}–${esc(fmtIn(x.sMax))}`:''}</div><div class="sm">${esc(x.pop??'–')}% precip<br>Wind ${esc(Math.round(x.wind))}, gusts ${esc(Math.round(x.gust))}</div></div>`}).join('')}</div>`;
   } else body=`<p class="totals" style="padding:20px">Forecast not loaded yet.</p>`;
   $('#board').innerHTML=`<div class="board-head"><div><h2>${esc(a.name)}</h2>
-      <p>${a.state==='WA'?'Washington':'Idaho'} · base ${a.base.toLocaleString()} ft, summit ${a.top.toLocaleString()} ft · ${Math.round(mi)} mi from ${esc(origin.name)}</p></div>
+      <p>${STATES[a.state]} · base ${a.base.toLocaleString()} ft, summit ${a.top.toLocaleString()} ft · ${Math.round(mi)} mi from ${esc(origin.name)}</p></div>
       <div class="links">${links}</div></div>${body}
     <div class="roads"><div><h3>Getting there</h3><p>${esc(a.route)}</p></div>
       <div><h3>Road conditions</h3><p>Check pass reports and traction requirements before you leave. Call 511 from the road in WA, ID and MT.</p>
@@ -322,6 +435,9 @@ function select(id,scroll){selected=id;store.set('sel',id);render();if(scroll)$(
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b){select(b.dataset.id,innerWidth<=860);map.panTo([AREAS.find(a=>a.id===b.dataset.id).lat,AREAS.find(a=>a.id===b.dataset.id).lon]);}});
 $('#board').addEventListener('click',e=>{const b=e.target.closest('[data-range]');if(b){range=b.dataset.range;store.set('range',range);renderBoard();}});
 $('#from').addEventListener('change',()=>{store.set('from',$('#from').value);setOrigin();render();});
+$('#region').addEventListener('change',()=>{store.set('region',$('#region').value);
+  if(!inRegion(AREAS.find(a=>a.id===selected))) {selected=AREAS.find(inRegion).id;store.set('sel',selected);}
+  fitRegion();render();});
 $('#sort').addEventListener('change',()=>{store.set('sort',$('#sort').value);renderList();});
 $('#elev').addEventListener('change',()=>{store.set('elev',$('#elev').value);load();});
 $('#refresh').addEventListener('click',load);
@@ -332,9 +448,10 @@ $('#locate').addEventListener('click',()=>{
       $('#from').value='me';$('#sort').value='dist';render();$('#status').textContent='Distances now measured from your location.';},
     ()=>{$('#status').textContent='Location was blocked. Pick a starting town instead.';},{timeout:10000});
 });
+fitRegion();
 render();
 load();
-setInterval(load,30*60*1000);
+setInterval(()=>{for(const k in nws) delete nws[k]; load();},30*60*1000);
 }
 </script>
 </body>
