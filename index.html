@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inland Ski Report</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ski Report">
+<meta name="theme-color" content="#0f3b5c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3b5c'/%3E%3Cpath d='M6 52 26 18l9 15 6-9 17 28z' fill='%23fff'/%3E%3Cpath d='M26 18l-6 10 6-3 4 4z' fill='%23e8591a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE: a ski-patrol bulletin board — direct, factual, built to scan at 6 a.m.
+   IDEA: the trail map + conditions board at the bottom of the lift.
+   PICTURE: a real map of the Inland Northwest with every ski area marked by its temp.
+   COLOUR/TYPE: lake-blue ground, snow white, boundary-rope orange accent; Barlow Condensed (highway/trail sign lettering) + Barlow.
+   LAYOUT: map and area list side by side, selected area's board below; stacks on phones. */
+:root{
+  --bg:#f4f7fa; --panel:#ffffff; --ink:#0f2233; --muted:#55687a; --line:#d5dee7;
+  --lake:#0f3b5c; --lake-ink:#ffffff; --rope:#e8591a; --snow:#2f7fd1; --snow-soft:#dbe9f8;
+  --cold:#2f7fd1; --warm:#c2410c;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1722; --panel:#11212f; --ink:#e6eef5; --muted:#93a6b8; --line:#22384b;
+  --lake:#0f3b5c; --lake-ink:#ffffff; --rope:#ff7a3d; --snow:#7cb8ff; --snow-soft:#163552;
+  --cold:#7cb8ff; --warm:#fb923c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1722; --panel:#11212f; --ink:#e6eef5; --muted:#93a6b8; --line:#22384b;
+  --lake:#0f3b5c; --lake-ink:#ffffff; --rope:#ff7a3d; --snow:#7cb8ff; --snow-soft:#163552;
+  --cold:#7cb8ff; --warm:#fb923c; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rope);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+header{background:var(--lake);color:var(--lake-ink);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-block:22px 18px}
+footer.wrap{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+h1{font:700 clamp(32px,5vw,46px)/1.05 var(--display);margin:0;letter-spacing:.01em}
+h1 span{color:var(--rope)}
+.sub{margin:4px 0 0;opacity:.85;font-size:15px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls label{font-size:13px;opacity:.85;display:flex;flex-direction:column;gap:2px}
+.controls select,.btn{min-height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;padding:0 10px}
+.controls select option{color:#0f2233}
+.btn{cursor:pointer;font-weight:600}
+.btn:hover{background:rgba(255,255,255,.2)}
+.status{font-size:13px;color:var(--muted);padding-block:10px}
+.status.err{color:var(--warm);font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+#map{height:520px;border-radius:12px;border:1px solid var(--line);background:var(--panel);z-index:0}
+.list{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
+.group{font:700 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 0 2px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.card:hover{border-color:var(--snow)}
+.card[aria-pressed="true"]{border-color:var(--rope);box-shadow:inset 4px 0 0 var(--rope)}
+.card b{font:700 20px/1.1 var(--display)}
+.card .meta{font-size:13px;color:var(--muted);grid-column:1}
+.card .t{font:700 26px/1 var(--display);grid-row:1/3;grid-column:2;text-align:right;font-variant-numeric:tabular-nums}
+.card .t small{display:block;font:500 12px/1.3 var(--body);color:var(--snow)}
+.board{margin-block:20px 40px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.board-head{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:end;padding:18px 20px;border-bottom:1px solid var(--line)}
+.board-head h2{font:700 clamp(30px,4vw,40px)/1.05 var(--display);margin:0}
+.board-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.links a:hover{border-color:var(--rope)}
+.links a.primary{background:var(--rope);border-color:var(--rope);color:#fff}
+.now{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:0;border-bottom:1px solid var(--line)}
+.now-big{padding:18px 20px;border-right:1px solid var(--line)}
+.now-big .temp{font:700 clamp(56px,8vw,80px)/1 var(--display);font-variant-numeric:tabular-nums}
+.now-big .cond{font:600 20px/1.2 var(--display);margin-top:4px}
+.now-big .feel{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.stat{padding:14px 18px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.stat:nth-child(3n){border-right:0}
+.stat:nth-last-child(-n+3){border-bottom:0}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.stat strong{font:700 24px/1.15 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-head{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding:16px 20px 4px}
+.fc-head h3{font:700 24px/1 var(--display);margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:transparent;min-height:40px;padding:0 16px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--lake);color:#fff}
+.totals{padding:0 20px;color:var(--muted);font-size:14px}
+.totals strong{color:var(--snow);font-size:16px}
+.days{display:grid;gap:8px;padding:14px 20px 20px;overflow-x:auto}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:96px}
+.day .dn{font:700 18px/1 var(--display)}
+.day .dd{font-size:12px;color:var(--muted)}
+.day .wx{font-size:13px;font-weight:600;min-height:2.6em;line-height:1.3}
+.day .hl{font:700 20px/1 var(--display);font-variant-numeric:tabular-nums}
+.day .hl .hi{color:var(--warm)} .day .hl .lo{color:var(--cold)}
+.bar{height:70px;display:flex;align-items:flex-end;background:var(--snow-soft);border-radius:6px;overflow:hidden}
+.bar i{display:block;width:100%;background:var(--snow);border-radius:6px 6px 0 0}
+.day .sn{font:700 18px/1 var(--display);color:var(--snow);font-variant-numeric:tabular-nums}
+.day .sm{font-size:12px;color:var(--muted);line-height:1.35}
+.roads{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.roads h3{font:700 20px/1 var(--display);margin:0 0 6px}
+.roads p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);padding-block:0 32px}
+.pin{display:flex;align-items:center;gap:4px;white-space:nowrap;font:700 13px/1 var(--body);color:#0f2233;background:#fff;border:2px solid var(--lake);border-radius:999px;padding:3px 7px 3px 4px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pin i{width:10px;height:10px;border-radius:50%;background:var(--rope);display:block}
+.pin.sel{border-color:var(--rope);background:#fff3ea}
+.leaflet-div-icon{background:none;border:0}
+@media (max-width:860px){.top{grid-template-columns:minmax(0,1fr)}#map{height:360px}.list{max-height:none}.now{grid-template-columns:minmax(0,1fr)}.now-big{border-right:0;border-bottom:1px solid var(--line)}.roads{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3n){border-right:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.stat:nth-last-child(-n+2){border-bottom:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Inland Ski <span>Report</span></h1>
+      <p class="sub">Ski areas of Eastern Washington and North Idaho: conditions, forecasts, cams and roads</p>
+    </div>
+    <div class="controls">
+      <label for="from">Distance from
+        <select id="from"></select>
+      </label>
+      <label for="elev">Forecast elevation
+        <select id="elev"><option value="base">Base</option><option value="mid" selected>Mid-mountain</option><option value="top">Summit</option></select>
+      </label>
+      <label for="sort">Sort by
+        <select id="sort"><option value="dist">Distance</option><option value="snow3">3-day snow</option><option value="snow7">7-day snow</option><option value="name">Name</option></select>
+      </label>
+      <button class="btn" id="locate" type="button">Use my location</button>
+      <button class="btn" id="refresh" type="button">Refresh</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="status" id="status">Loading forecasts…</div>
+  <section class="top">
+    <div id="map" role="region" aria-label="Map of ski areas"></div>
+    <div class="list" id="list"></div>
+  </section>
+  <section class="board" id="board" aria-live="polite"></section>
+</main>
+<footer class="wrap">
+  Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> model forecast at the chosen elevation, not resort-reported snow totals. Check each area's site for official lift and grooming reports. Basemap © Esri and contributors. Distances are straight-line miles.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const WSDOT_MAP=['WSDOT travel map','https://wsdot.com/travel/real-time/map/'];
+const WSDOT_PASS=['WSDOT mountain passes','https://wsdot.com/travel/real-time/mountainpasses'];
+const ID511=['Idaho 511','https://511.idaho.gov/'];
+const MT511=['Montana 511','https://www.511mt.net/'];
+const AREAS=[
+ {id:'mtspokane',name:'Mt. Spokane',state:'WA',lat:47.9216,lon:-117.0960,base:3818,top:5883,site:'https://mtspokane.com',cams:'https://mtspokane.com/webcams',
+  route:'US 2 / US 395 north of Spokane, then SR 206 (Mt. Spokane Park Dr). Upper park road is steep; carry chains.',roads:[WSDOT_MAP]},
+ {id:'49n',name:'49 Degrees North',state:'WA',lat:48.3014,lon:-117.5644,base:3923,top:5774,site:'https://ski49n.com',cams:'https://ski49n.com/webcams/',
+  route:'US 395 to Chewelah, then Flowery Trail Rd east 10 miles.',roads:[WSDOT_MAP]},
+ {id:'bluewood',name:'Bluewood',state:'WA',lat:46.0826,lon:-117.8506,base:4545,top:5670,site:'https://bluewood.com',cams:null,
+  route:'US 12 to Dayton, then North Touchet Rd 22 miles into the Blue Mountains.',roads:[WSDOT_MAP]},
+ {id:'loup',name:'Loup Loup Ski Bowl',state:'WA',lat:48.3925,lon:-119.9086,base:4040,top:5260,site:'https://skitheloup.org/',cams:null,
+  route:'SR 20 over Loup Loup Pass between Okanogan and Twisp.',roads:[WSDOT_PASS,WSDOT_MAP]},
+ {id:'mission',name:'Mission Ridge',state:'WA',lat:47.2925,lon:-120.3999,base:4570,top:6820,site:'https://missionridge.com',cams:null,
+  route:'Mission Ridge Rd from Wenatchee. From the west: US 97 Blewett Pass or US 2 Stevens Pass.',roads:[WSDOT_PASS,WSDOT_MAP]},
+ {id:'leavenworth',name:'Leavenworth Ski Hill',state:'WA',lat:47.6100,lon:-120.6700,base:1750,top:2150,site:'https://skileavenworth.com',cams:'https://skileavenworth.com/webcams',
+  route:'US 2 to Leavenworth, then Ski Hill Dr. From the west over Stevens Pass.',roads:[WSDOT_PASS,WSDOT_MAP]},
+ {id:'echo',name:'Echo Valley',state:'WA',lat:47.8858,lon:-120.0636,base:2000,top:3000,site:'https://echovalley.org/',cams:null,
+  route:'US 97A / SR 150 to Chelan, then Boyd Rd north of town.',roads:[WSDOT_MAP]},
+ {id:'schweitzer',name:'Schweitzer',state:'ID',lat:48.3678,lon:-116.6228,base:4000,top:6400,site:'https://schweitzer.com',cams:'https://schweitzer.com/mountain-info/webcam',
+  route:'US 95 to Sandpoint, then Schweitzer Mountain Rd (9 miles, switchbacks).',roads:[ID511]},
+ {id:'silver',name:'Silver Mountain',state:'ID',lat:47.4980,lon:-116.1125,base:4100,top:6300,site:'https://silvermt.com',cams:'https://silvermt.com/webcams/',
+  route:'I-90 exit 49 at Kellogg; gondola from the base village. Watch Fourth of July Pass.',roads:[ID511,WSDOT_MAP]},
+ {id:'lookout',name:'Lookout Pass',state:'ID',lat:47.4560,lon:-115.6970,base:4150,top:5650,site:'https://skilookout.com',cams:'https://skilookout.com/webcams/',
+  route:'I-90 exit 0 at the Idaho / Montana line, on Lookout Pass itself.',roads:[ID511,MT511]},
+];
+const TOWNS=[['Spokane',47.6588,-117.4260],['Coeur d\'Alene',47.6777,-116.7805],['Sandpoint',48.2766,-116.5535],['Moscow / Pullman',46.7300,-117.1000],['Lewiston',46.4165,-117.0177],['Tri-Cities',46.2396,-119.1006],['Walla Walla',46.0646,-118.3430],['Wenatchee',47.4235,-120.3103],['Omak',48.4110,-119.5276],['Seattle',47.6062,-122.3321]];
+const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Rain showers',81:'Rain showers',82:'Heavy showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunder + hail',99:'Thunder + hail'};
+const DIRS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem('isr.'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('isr.'+k,v)}catch(e){}}};
+
+let data={}, selected=store.get('sel')||'mtspokane', range=store.get('range')||'3', origin=null, markers={};
+
+/* ---------- controls ---------- */
+$('#from').innerHTML=TOWNS.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join('')+'<option value="me" hidden>My location</option>';
+$('#from').value=store.get('from')||'0';
+$('#elev').value=store.get('elev')||'mid';
+$('#sort').value=store.get('sort')||'dist';
+if(!AREAS.some(a=>a.id===selected)) selected='mtspokane';
+function setOrigin(){const v=$('#from').value; if(v!=='me'){const t=TOWNS[+v]; origin={name:t[0],lat:t[1],lon:t[2]};}}
+setOrigin();
+
+function miles(a,b){const R=3958.8,r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r;
+  const h=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+const elevFt=a=>({base:a.base,top:a.top,mid:Math.round((a.base+a.top)/2)})[$('#elev').value];
+
+/* ---------- unit helpers ---------- */
+const toIn=(v,u)=>v==null?null:(u==='cm'?v/2.54:u==='mm'?v/25.4:u==='m'?v*39.37:u==='ft'?v*12:v);
+const toFt=(v,u)=>v==null?null:(u==='m'?v*3.281:v);
+const fmtIn=v=>v==null?'–':(v<0.05?'0"':(v<10?v.toFixed(1):Math.round(v))+'"');
+const deg=v=>v==null?'–':Math.round(v)+'°';
+
+/* ---------- fetch ---------- */
+async function load(){
+  $('#status').className='status'; $('#status').textContent='Loading forecasts…';
+  const p=new URLSearchParams({
+    latitude:AREAS.map(a=>a.lat).join(','), longitude:AREAS.map(a=>a.lon).join(','),
+    elevation:AREAS.map(a=>(elevFt(a)/3.281).toFixed(0)).join(','),
+    current:'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,relative_humidity_2m,snowfall',
+    hourly:'snowfall,snow_depth,freezing_level_height',
+    daily:'weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max',
+    temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:'auto',forecast_days:'7',past_days:'1'});
+  try{
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?'+p);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    let j=await r.json(); if(!Array.isArray(j)) j=[j];
+    j.forEach((d,i)=>data[AREAS[i].id]=digest(d));
+    const t=new Date();
+    $('#status').textContent=`Updated ${t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · forecasts at ${$('#elev').selectedOptions[0].text.toLowerCase()} elevation`;
+  }catch(e){
+    $('#status').className='status err';
+    $('#status').textContent='Could not reach the Open-Meteo forecast service ('+e.message+'). Check your connection, then press Refresh.';
+  }
+  render();
+}
+function digest(d){
+  const c=d.current, h=d.hourly, dl=d.daily, hu=d.hourly_units, du=d.daily_units, cu=d.current_units;
+  const hourKey=c.time.slice(0,13)+':00'; let hi=h.time.indexOf(hourKey); if(hi<0) hi=h.time.findIndex(t=>t>c.time)-1;
+  let past24=0; for(let k=Math.max(0,hi-23);k<=hi;k++) past24+=toIn(h.snowfall[k]||0,hu.snowfall);
+  const today=c.time.slice(0,10); let di=dl.time.indexOf(today); if(di<0) di=0;
+  const days=dl.time.slice(di,di+7).map((t,k)=>({date:t,code:dl.weather_code[di+k],hi:dl.temperature_2m_max[di+k],lo:dl.temperature_2m_min[di+k],
+    snow:toIn(dl.snowfall_sum[di+k],du.snowfall_sum),pop:dl.precipitation_probability_max[di+k],wind:dl.wind_speed_10m_max[di+k],gust:dl.wind_gusts_10m_max[di+k]}));
+  const sum=n=>days.slice(0,n).reduce((s,x)=>s+(x.snow||0),0);
+  return {temp:c.temperature_2m,feels:c.apparent_temperature,code:c.weather_code,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,dir:c.wind_direction_10m,
+    rh:c.relative_humidity_2m,snowNow:toIn(c.snowfall,cu.snowfall),past24,depth:toIn(h.snow_depth[hi],hu.snow_depth),
+    freeze:toFt(h.freezing_level_height[hi],hu.freezing_level_height),days,snow3:sum(3),snow7:sum(7),elev:d.elevation*3.281};
+}
+
+/* ---------- map ---------- */
+const map=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile}).fitBounds([[45.9,-121.0],[48.75,-115.5]]);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,
+  attribution:'Tiles &copy; Esri, HERE, Garmin, USGS, OpenStreetMap contributors'}).addTo(map);
+let originMarker=null;
+function drawMap(){
+  AREAS.forEach(a=>{
+    const d=data[a.id], sel=a.id===selected, label=`<span class="pin${sel?' sel':''}"><i></i>${sel?esc(a.name)+' · ':''}${d?esc(deg(d.temp)):''}</span>`;
+    const icon=L.divIcon({html:label,className:'',iconSize:null,iconAnchor:[8,10]});
+    if(markers[a.id]) markers[a.id].setIcon(icon);
+    else { markers[a.id]=L.marker([a.lat,a.lon],{icon,title:a.name,keyboard:true}).addTo(map).on('click',()=>select(a.id,true)).bindTooltip(esc(a.name),{direction:'top',offset:[0,-8]}); }
+    markers[a.id].setZIndexOffset(a.id===selected?1000:0);
+  });
+  if(originMarker) originMarker.remove();
+  originMarker=L.circleMarker([origin.lat,origin.lon],{radius:6,color:'#0f3b5c',weight:2,fillColor:'#fff',fillOpacity:1}).addTo(map).bindTooltip(esc(origin.name));
+}
+
+/* ---------- list ---------- */
+function renderList(){
+  const s=$('#sort').value;
+  const rows=AREAS.map(a=>({a,d:data[a.id],mi:miles(origin,a)}));
+  const key={dist:r=>r.mi,snow3:r=>-(r.d?.snow3||0),snow7:r=>-(r.d?.snow7||0),name:r=>r.a.name}[s];
+  rows.sort((x,y)=>{const p=key(x),q=key(y);return typeof p==='string'?p.localeCompare(q):p-q;});
+  const card=({a,d,mi})=>`<button class="card" type="button" data-id="${a.id}" aria-pressed="${a.id===selected}">
+     <b>${esc(a.name)}</b>
+     <span class="meta">${Math.round(mi)} mi · ${d?esc(WMO[d.code]||'—'):'—'} · ${d?esc(Math.round(d.wind))+' mph':''}</span>
+     <span class="t">${d?esc(deg(d.temp)):'–'}<small>${d?esc(fmtIn(d.snow3))+' next 3 days':''}</small></span></button>`;
+  const html=s==='dist'||s==='name'
+    ? [['WA','Eastern Washington'],['ID','North Idaho']].map(([st,lab])=>`<div class="group">${lab}</div>`+rows.filter(r=>r.a.state===st).map(card).join('')).join('')
+    : rows.map(card).join('');
+  $('#list').innerHTML=html;
+}
+
+/* ---------- board ---------- */
+function renderBoard(){
+  const a=AREAS.find(x=>x.id===selected), d=data[a.id], mi=miles(origin,a);
+  const dirs=`https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`+`&origin=${origin.lat.toFixed(4)},${origin.lon.toFixed(4)}`;
+  const nws=`https://forecast.weather.gov/MapClick.php?lat=${a.lat}&lon=${a.lon}`;
+  const links=[
+    a.cams?`<a class="primary" href="${a.cams}" target="_blank" rel="noopener">Webcams</a>`:`<a class="primary" href="${a.site}" target="_blank" rel="noopener" title="This area has no dedicated webcam page; cams and reports are on its site">Webcams &amp; report</a>`,
+    `<a href="${a.site}" target="_blank" rel="noopener">Resort site</a>`,
+    ...a.roads.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`),
+    `<a href="${nws}" target="_blank" rel="noopener">NWS forecast</a>`,
+    `<a href="${dirs}" target="_blank" rel="noopener">Directions</a>`].join('');
+  let body='';
+  if(d){
+    const n=+range, days=d.days.slice(0,n), max=Math.max(4,...days.map(x=>x.snow||0));
+    const stats=[['Wind',`${Math.round(d.wind)} mph ${DIRS[Math.round(d.dir/22.5)%16]}`],['Gusts',`${Math.round(d.gust)} mph`],['Humidity',`${Math.round(d.rh)}%`],
+      ['Snow, last 24 h',fmtIn(d.past24)],['Modeled snow depth',fmtIn(d.depth)],['Freezing level',d.freeze==null?'–':Math.round(d.freeze/100)*100+' ft']];
+    body=`<div class="now">
+      <div class="now-big"><div class="temp">${esc(deg(d.temp))}</div><div class="cond">${esc(WMO[d.code]||'—')}${d.snowNow>0?' · snowing':''}</div>
+        <div class="feel">Feels like ${esc(deg(d.feels))} at ${Math.round(d.elev).toLocaleString()} ft</div></div>
+      <div class="stats">${stats.map(([k,v])=>`<div class="stat"><span>${k}</span><strong>${esc(v)}</strong></div>`).join('')}</div></div>
+    <div class="fc-head"><h3>${n}-day forecast</h3>
+      <div class="seg" role="group" aria-label="Forecast length"><button type="button" data-range="3" aria-pressed="${n===3}">3 days</button><button type="button" data-range="7" aria-pressed="${n===7}">7 days</button></div></div>
+    <div class="totals">Expected snowfall: <strong>${esc(fmtIn(n===3?d.snow3:d.snow7))}</strong> over ${n} days</div>
+    <div class="days" style="grid-template-columns:repeat(${n},minmax(96px,1fr))">${days.map((x,k)=>{const dt=new Date(x.date+'T12:00');
+      return `<div class="day"><div class="dn">${k===0?'Today':dt.toLocaleDateString([], {weekday:'short'})}</div><div class="dd">${dt.toLocaleDateString([], {month:'short',day:'numeric'})}</div>
+      <div class="wx">${esc(WMO[x.code]||'—')}</div><div class="hl"><span class="hi">${esc(deg(x.hi))}</span> / <span class="lo">${esc(deg(x.lo))}</span></div>
+      <div class="bar" title="${esc(fmtIn(x.snow))} snow"><i style="height:${Math.min(100,(x.snow||0)/max*100).toFixed(0)}%"></i></div>
+      <div class="sn">${esc(fmtIn(x.snow))}</div><div class="sm">${esc(x.pop??'–')}% precip<br>Wind ${esc(Math.round(x.wind))}, gusts ${esc(Math.round(x.gust))}</div></div>`}).join('')}</div>`;
+  } else body=`<p class="totals" style="padding:20px">Forecast not loaded yet.</p>`;
+  $('#board').innerHTML=`<div class="board-head"><div><h2>${esc(a.name)}</h2>
+      <p>${a.state==='WA'?'Washington':'Idaho'} · base ${a.base.toLocaleString()} ft, summit ${a.top.toLocaleString()} ft · ${Math.round(mi)} mi from ${esc(origin.name)}</p></div>
+      <div class="links">${links}</div></div>${body}
+    <div class="roads"><div><h3>Getting there</h3><p>${esc(a.route)}</p></div>
+      <div><h3>Road conditions</h3><p>Check pass reports and traction requirements before you leave. Call 511 from the road in WA, ID and MT.</p>
+      <div class="links">${a.roads.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join('')}</div></div></div>`;
+}
+function render(){drawMap();renderList();renderBoard();}
+function select(id,scroll){selected=id;store.set('sel',id);render();if(scroll)$('#board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
+
+/* ---------- events ---------- */
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b){select(b.dataset.id,innerWidth<=860);map.panTo([AREAS.find(a=>a.id===b.dataset.id).lat,AREAS.find(a=>a.id===b.dataset.id).lon]);}});
+$('#board').addEventListener('click',e=>{const b=e.target.closest('[data-range]');if(b){range=b.dataset.range;store.set('range',range);renderBoard();}});
+$('#from').addEventListener('change',()=>{store.set('from',$('#from').value);setOrigin();render();});
+$('#sort').addEventListener('change',()=>{store.set('sort',$('#sort').value);renderList();});
+$('#elev').addEventListener('change',()=>{store.set('elev',$('#elev').value);load();});
+$('#refresh').addEventListener('click',load);
+$('#locate').addEventListener('click',()=>{
+  if(!navigator.geolocation){$('#status').textContent='Location is not available in this browser.';return;}
+  $('#status').textContent='Finding your location…';
+  navigator.geolocation.getCurrentPosition(p=>{origin={name:'your location',lat:p.coords.latitude,lon:p.coords.longitude,me:true};
+      $('#from').value='me';$('#sort').value='dist';render();$('#status').textContent='Distances now measured from your location.';},
+    ()=>{$('#status').textContent='Location was blocked. Pick a starting town instead.';},{timeout:10000});
+});
+render();
+load();
+setInterval(load,30*60*1000);
+}
+</script>
+</body>
+</html>
