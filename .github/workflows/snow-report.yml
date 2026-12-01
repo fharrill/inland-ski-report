@@ -1,0 +1,31 @@
+name: Resort snow report
+# Reads each resort's snow report page and commits snow-report.json when a reading changes.
+on:
+  schedule:
+    - cron: '17 */2 * * *'   # every 2 hours (UTC)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: snow-report
+  cancel-in-progress: false
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/snow-report.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- snow-report.json && git ls-files --error-unmatch snow-report.json >/dev/null 2>&1; then
+            echo "No changes"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898777+github-actions[bot]@users.noreply.github.com"
+          git add snow-report.json
+          git commit -m "Update resort snow report"
+          git push
