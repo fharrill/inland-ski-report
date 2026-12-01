@@ -6,6 +6,15 @@ const SITES={mtspokane:'https://mtspokane.com',n49:'https://ski49n.com',bluewood
 const UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
 const get=async u=>{try{const r=await fetch(u,{headers:{'User-Agent':UA,Accept:'text/html,application/json,*/*'},redirect:'follow',signal:AbortSignal.timeout(20000)});return {status:r.status,url:r.url,body:await r.text()};}catch(e){return {status:0,url:u,body:String(e)};}};
 const out={};
+const EXTRA={mtspokane:['https://www.mtspokane.com/conditions'],n49:['https://ski49n.com/mountain-info/expanded-conditions'],
+ schweitzer:['https://v4.mtnfeed.com/static/js/main.js'],jackson:['https://www.jacksonhole.com/mountain-report.html','https://www.jacksonhole.com/winter-mountain-report.html','https://www.jacksonhole.com/conditions'],
+ echo:['https://skiechovalley.com/'],leavenworth:['https://skileavenworth.com/','https://www.skileavenworth.com/']};
+await mkdir('debug2',{recursive:true});
+const out2={};
+for(const [id,list] of Object.entries(EXTRA)){ out2[id]=[]; await mkdir('debug2/'+id,{recursive:true});
+  for(const [i,u] of list.entries()){const p=await get(u); out2[id].push({i,status:p.status,url:p.url,len:p.body.length}); await writeFile(`debug2/${id}/${i}.txt`,p.body);} }
+await writeFile('debug2/index.json',JSON.stringify(out2,null,1));
+if(process.env.ROUND2) process.exit(0);
 await mkdir('debug',{recursive:true});
 for(const [id,home] of Object.entries(SITES)){
   const h=await get(home); const urls=new Set();
