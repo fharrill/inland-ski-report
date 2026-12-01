@@ -120,6 +120,7 @@ footer{font-size:13px;color:var(--muted);padding-block:0 32px}
 .pin i{width:10px;height:10px;border-radius:50%;background:var(--rope);display:block}
 .pin.sel{border-color:var(--rope);background:#fff3ea}
 .leaflet-div-icon{background:none;border:0}
+.nomap{margin:0;padding:24px;color:var(--muted);font-size:14px}
 @media (max-width:860px){.top{grid-template-columns:minmax(0,1fr)}#map{height:360px}.list{max-height:none}.now{grid-template-columns:minmax(0,1fr)}.now-big{border-right:0;border-bottom:1px solid var(--line)}.roads{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3n){border-right:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.stat:nth-last-child(-n+2){border-bottom:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -160,7 +161,7 @@ footer{font-size:13px;color:var(--muted);padding-block:0 32px}
   <section class="board" id="board" aria-live="polite"></section>
 </main>
 <footer class="wrap">
-  Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> model forecast at the chosen elevation, not resort-reported snow totals. Snowfall uses the National Weather Service forecasters' snow forecast for each day it covers. Other days use a weighted blend of four models (National Blend, European, Canadian, GFS), with rain separated out by wet-bulb temperature and wetter, denser snow near freezing. Resort-reported base and summit depths are read from each area's own snow report page every 2 hours, where the area publishes one. Check each area's site for official lift and grooming reports. Basemap © Esri and contributors. Distances are straight-line miles.
+  Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> model forecast at the chosen elevation, not resort-reported snow totals. Snowfall uses the National Weather Service forecasters' snow forecast for each full day it covers, when its forecast grid is within 1,000 ft of the chosen elevation. Other days use a weighted blend of four models (National Blend, European, Canadian, GFS), with rain separated out by wet-bulb temperature and wetter, denser snow near freezing. Resort-reported base and summit depths are read from each area's own snow report page every 2 hours, where the area publishes one. Check each area's site for official lift and grooming reports. Basemap © Esri and contributors. Distances are straight-line miles.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -255,25 +256,38 @@ function dayLabel(code,snow){
     return snow>=4?'Heavy snow':snow>=1?'Snow':'Light snow';}
   return WMO[code]||'—';}
 
-/* ---------- National Weather Service cross-check (selected area only) ---------- */
+/* ---------- National Weather Service forecaster snowfall ---------- */
 const nws={};
+const NWS_MAX_GAP_FT=1000;   // use NWS snow only when its grid is this close to the chosen forecast elevation
+/* ISO 8601 duration like PT6H, P1D, P1DT6H -> hours */
+const durHours=iso=>{const m=/^P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/.exec(iso||'');return m?(+(m[1]||0))*24+(+(m[2]||0)):0;};
 async function loadNws(a){
   nws[a.id]={loading:true};
   try{
     const j=async u=>{const r=await fetch(u,{headers:{Accept:'application/geo+json'}});if(!r.ok)throw new Error(r.status);return r.json();};
     const p=await j(`https://api.weather.gov/points/${a.lat.toFixed(4)},${a.lon.toFixed(4)}`);
-    const g=await j(p.properties.forecastGridData), tz=p.properties.timeZone, byDay={};
-    for(const v of g.properties.snowfallAmount.values){ if(v.value==null) continue;
-      const dt=new Date(v.validTime.split('/')[0]).toLocaleDateString('en-CA',{timeZone:tz});
-      byDay[dt]=(byDay[dt]||0)+v.value/25.4; }
+    const g=await j(p.properties.forecastGridData), tz=p.properties.timeZone, byDay={}, sf=g.properties.snowfallAmount;
+    const perIn=/cm$/.test(sf.uom||'')?1/2.54:1/25.4;
+    /* Each value covers a period (often 6 h) that can cross midnight: spread it evenly over its hours and
+       file each hour under its local date, counting how many hours of each date the forecast covers. */
+    for(const v of sf.values){ if(v.value==null) continue;
+      const [start,dur]=v.validTime.split('/'), h=durHours(dur)||1, t0=Date.parse(start);
+      for(let k=0;k<h;k++){
+        const dt=new Date(t0+k*36e5).toLocaleDateString('en-CA',{timeZone:tz}), e=byDay[dt]||(byDay[dt]={in:0,hours:0});
+        e.in+=v.value*perIn/h; e.hours++; } }
     nws[a.id]={byDay,elevFt:g.properties.elevation.value*3.281};
   }catch(e){nws[a.id]={error:true};}
   applyNws(a.id); scheduleRender();
 }
-/* Use the NWS forecaster snowfall for each day it covers; the model blend fills the rest. */
+/* Use the NWS forecaster snowfall for each day it covers in full (today is usually partial, since past
+   hours drop off, and the last day often is too), provided the NWS grid sits near the chosen elevation.
+   The model blend, which is computed at the chosen elevation, fills everything else. */
 function applyNws(id){
   const d=data[id], w=nws[id]; if(!d) return;
-  d.days.forEach(x=>{ if(w&&w.byDay&&x.date in w.byDay){x.snow=w.byDay[x.date];x.src='nws';} else {x.snow=x.modelSnow;x.src='models';} });
+  d.nwsNear=!!(w&&w.byDay&&Math.abs(w.elevFt-d.elev)<=NWS_MAX_GAP_FT);
+  d.days.forEach(x=>{ const v=w&&w.byDay&&w.byDay[x.date], full=!!(v&&v.hours>=23);  // 23: allows for the DST change
+    x.nws=full?v.in:null;
+    if(full&&d.nwsNear){x.snow=v.in;x.src='nws';} else {x.snow=x.modelSnow;x.src='models';} });
   const sum=n=>d.days.slice(0,n).reduce((s,x)=>s+(x.snow||0),0);
   d.snow3=sum(3); d.snow7=sum(7);
 }
@@ -368,12 +382,15 @@ function digest(d,s){
 }
 
 /* ---------- map ---------- */
-const map=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile});
-function fitRegion(){map.fitBounds(AREAS.filter(inRegion).map(a=>[a.lat,a.lon]),{padding:[36,36],maxZoom:10});}
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,
+/* If the map library didn't load (CDN blocked, offline, content blocker), run without the map. */
+const map=typeof L!=='undefined'?L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile}):null;
+if(!map) $('#map').innerHTML='<p class="nomap">The map couldn\'t load. The area list and forecasts below still work.</p>';
+function fitRegion(){if(!map) return; map.fitBounds(AREAS.filter(inRegion).map(a=>[a.lat,a.lon]),{padding:[36,36],maxZoom:10});}
+if(map) L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,
   attribution:'Tiles &copy; Esri, HERE, Garmin, USGS, OpenStreetMap contributors'}).addTo(map);
 let originMarker=null;
 function drawMap(){
+  if(!map) return;
   AREAS.forEach(a=>{
     const d=data[a.id], sel=a.id===selected, label=`<span class="pin${sel?' sel':''}"><i></i>${sel?esc(a.name)+' · ':''}${d?esc(deg(d.temp)):''}</span>`;
     const icon=L.divIcon({html:label,className:'',iconSize:null,iconAnchor:[8,10]});
@@ -427,8 +444,10 @@ function renderBoard(){
     <div class="totals">${(()=>{
       const rg=snowRange(d,n), w=nws[a.id], k=days.filter(x=>x.src==='nws').length;
       let line=`Expected snowfall: <strong>${esc(fmtIn(n===3?d.snow3:d.snow7))}</strong> over ${n} days · `;
-      line+= k===n?`National Weather Service forecast <span class="nowrap">(grid at ${Math.round(w.elevFt/100)*100} ft)</span>`
-           : k? `National Weather Service for ${k} day${k>1?'s':''}, model blend after`
+      const gridFt=w&&w.elevFt?(Math.round(w.elevFt/100)*100).toLocaleString():null;
+      line+= k===n?`National Weather Service forecast <span class="nowrap">(grid at ${gridFt} ft)</span>`
+           : k? `National Weather Service for ${k} full day${k>1?'s':''} <span class="nowrap">(grid at ${gridFt} ft)</span>, model blend for the rest`
+           : w&&w.byDay&&!d.nwsNear?`model blend at ${(Math.round(d.elev/100)*100).toLocaleString()} ft. The National Weather Service grid here is at ${gridFt} ft, too far from the chosen elevation to use; its figures are shown on each day for comparison`
            : w&&w.loading?'model blend (checking the National Weather Service…)':'model blend';
       line+=`<br>Model blend alone: ${esc(fmtIn(n===3?d.modelSnow3:d.modelSnow7))}`+(rg?` <span class="nowrap">(individual models ${esc(fmtIn(rg.min))}–${esc(fmtIn(rg.max))})</span>`:'');
       return line+(d.blend?'':'<br>Model blend unavailable; model figures are raw snowfall, which tends to run high.');})()}</div>
@@ -436,7 +455,7 @@ function renderBoard(){
       return `<div class="day"><div class="dn">${k===0?'Today':dt.toLocaleDateString([], {weekday:'short'})}</div><div class="dd">${dt.toLocaleDateString([], {month:'short',day:'numeric'})}</div>
       <div class="wx">${esc(dayLabel(x.code,x.snow))}</div><div class="hl"><span class="hi">${esc(deg(x.hi))}</span> / <span class="lo">${esc(deg(x.lo))}</span></div>
       <div class="bar" title="${esc(fmtIn(x.snow))} snow"><i style="height:${Math.min(100,(x.snow||0)/max*100).toFixed(0)}%"></i></div>
-      <div class="sn">${esc(fmtIn(x.snow))}</div><div class="sm">${x.src==='nws'?'NWS':'Model blend'}${x.src==='models'&&x.sMax!=null&&x.sMax-x.sMin>=0.5?` · range ${esc(fmtIn(x.sMin))}–${esc(fmtIn(x.sMax))}`:''}</div><div class="sm">${esc(x.pop??'–')}% precip<br>Wind ${esc(Math.round(x.wind))}, gusts ${esc(Math.round(x.gust))}</div></div>`}).join('')}</div>`;
+      <div class="sn">${esc(fmtIn(x.snow))}</div><div class="sm">${x.src==='nws'?'NWS':'Model blend'}${x.src==='models'&&x.sMax!=null&&x.sMax-x.sMin>=0.5?` · range ${esc(fmtIn(x.sMin))}–${esc(fmtIn(x.sMax))}`:''}${x.src==='models'&&x.nws!=null&&!d.nwsNear?` · NWS ${esc(fmtIn(x.nws))}`:''}</div><div class="sm">${esc(x.pop??'–')}% precip<br>Wind ${esc(Math.round(x.wind))}, gusts ${esc(Math.round(x.gust))}</div></div>`}).join('')}</div>`;
   } else body=`<!--rep--><p class="totals" style="padding:20px">Forecast not loaded yet.</p>`;
   $('#board').innerHTML=`<div class="board-head"><div><h2>${esc(a.name)}</h2>
       <p>${STATES[a.state]} · base ${a.base.toLocaleString()} ft, summit ${a.top.toLocaleString()} ft · ${Math.round(mi)} mi from ${esc(origin.name)}</p></div>
@@ -463,7 +482,7 @@ function render(){drawMap();renderList();renderBoard();}
 function select(id,scroll){selected=id;store.set('sel',id);render();if(scroll)$('#board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
 
 /* ---------- events ---------- */
-$('#list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b){select(b.dataset.id,innerWidth<=860);map.panTo([AREAS.find(a=>a.id===b.dataset.id).lat,AREAS.find(a=>a.id===b.dataset.id).lon]);}});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b){select(b.dataset.id,innerWidth<=860);if(map)map.panTo([AREAS.find(a=>a.id===b.dataset.id).lat,AREAS.find(a=>a.id===b.dataset.id).lon]);}});
 $('#board').addEventListener('click',e=>{const b=e.target.closest('[data-range]');if(b){range=b.dataset.range;store.set('range',range);renderBoard();}});
 $('#from').addEventListener('change',()=>{store.set('from',$('#from').value);setOrigin();render();});
 $('#region').addEventListener('change',()=>{store.set('region',$('#region').value);
