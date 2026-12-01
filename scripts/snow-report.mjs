@@ -66,7 +66,11 @@ const AREAS={
     updated:pick(t,/Current snapshot:\s*([\d:]+\s*[ap]m\s*M[SD]T)/i)})},
 };
 
-async function fetchHtml(url){
+async function fetchHtml(url,tries=2){
+  try{ return await fetchOnce(url); }
+  catch(e){ if(tries<=1) throw e; await new Promise(r=>setTimeout(r,5000)); return fetchHtml(url,tries-1); }
+}
+async function fetchOnce(url){
   const r=await fetch(url,{headers:{'User-Agent':UA,Accept:'text/html'},redirect:'follow',signal:AbortSignal.timeout(25000)});
   if(!r.ok) throw new Error('HTTP '+r.status);
   return r.text();
