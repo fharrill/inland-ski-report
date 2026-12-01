@@ -1,0 +1,1628 @@
+
+  
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+
+<head>
+
+            <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-P2BVPG9');</script>
+        <!-- End Google Tag Manager -->
+    
+    
+<link rel="preload" href="https://cdn.jsdelivr.net/combine/npm/slick-carousel@1.8.1/slick/slick.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+<noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/npm/slick-carousel@1.8.1/slick/slick.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.min.css">
+</noscript>
+
+
+<script>
+    /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+    /* This file is meant as a standalone workflow for
+    - testing support for link[rel=preload]
+    - enabling async CSS loading in browsers that do not support rel=preload
+    - applying rel preload css once loaded, whether supported or not.
+    */
+    (function( w ){
+        "use strict";
+        // rel=preload support test
+        if( !w.loadCSS ){
+            w.loadCSS = function(){};
+        }
+        // define on the loadCSS obj
+        var rp = loadCSS.relpreload = {};
+        // rel=preload feature support test
+        // runs once and returns a function for compat purposes
+        rp.support = (function(){
+            var ret;
+            try {
+                ret = w.document.createElement( "link" ).relList.supports( "preload" );
+            } catch (e) {
+                ret = false;
+            }
+            return function(){
+                return ret;
+            };
+        })();
+
+        // if preload isn't supported, get an asynchronous load by using a non-matching media attribute
+        // then change that media back to its intended value on load
+        rp.bindMediaToggle = function( link ){
+            // remember existing media attr for ultimate state, or default to 'all'
+            var finalMedia = link.media || "all";
+
+            function enableStylesheet(){
+                // unbind listeners
+                if( link.addEventListener ){
+                    link.removeEventListener( "load", enableStylesheet );
+                } else if( link.attachEvent ){
+                    link.detachEvent( "onload", enableStylesheet );
+                }
+                link.setAttribute( "onload", null );
+                link.media = finalMedia;
+            }
+
+            // bind load handlers to enable media
+            if( link.addEventListener ){
+                link.addEventListener( "load", enableStylesheet );
+            } else if( link.attachEvent ){
+                link.attachEvent( "onload", enableStylesheet );
+            }
+
+            // Set rel and non-applicable media type to start an async request
+            // note: timeout allows this to happen async to let rendering continue in IE
+            setTimeout(function(){
+                link.rel = "stylesheet";
+                link.media = "only x";
+            });
+            // also enable media after 3 seconds,
+            // which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
+            setTimeout( enableStylesheet, 3000 );
+        };
+
+        // loop through link elements in DOM
+        rp.poly = function(){
+            // double check this to prevent external calls from running
+            if( rp.support() ){
+                return;
+            }
+            var links = w.document.getElementsByTagName( "link" );
+            for( var i = 0; i < links.length; i++ ){
+                var link = links[ i ];
+                // qualify links to those with rel=preload and as=style attrs
+                if( link.rel === "preload" && link.getAttribute( "as" ) === "style" && !link.getAttribute( "data-loadcss" ) ){
+                    // prevent rerunning on link
+                    link.setAttribute( "data-loadcss", true );
+                    // bind listeners to toggle media back
+                    rp.bindMediaToggle( link );
+                }
+            }
+        };
+
+        // if unsupported, run the polyfill
+        if( !rp.support() ){
+            // run once at least
+            rp.poly();
+
+            // rerun poly on an interval until onload
+            var run = w.setInterval( rp.poly, 500 );
+            if( w.addEventListener ){
+                w.addEventListener( "load", function(){
+                    rp.poly();
+                    w.clearInterval( run );
+                } );
+            } else if( w.attachEvent ){
+                w.attachEvent( "onload", function(){
+                    rp.poly();
+                    w.clearInterval( run );
+                } );
+            }
+        }
+
+
+        // commonjs
+        if( typeof exports !== "undefined" ){
+            exports.loadCSS = loadCSS;
+        }
+        else {
+            w.loadCSS = loadCSS;
+        }
+    }( typeof global !== "undefined" ? global : this ) );
+
+</script>
+<script></script><!-- here to ensure a non-blocking load still occurs in IE and Edge, even if scripts follow loadCSS in head -->
+    <meta charset="utf-8" />
+<style>/* @see https://github.com/aFarkas/lazysizes#broken-image-symbol */.js img.lazyload:not([src]) { visibility: hidden; }/* @see https://github.com/aFarkas/lazysizes#automatically-setting-the-sizes-attribute */.js img.lazyloaded[data-sizes=auto] { display: block; width: 100%; }/* Transition effect. */.js .lazyload, .js .lazyloading { opacity: 0; }.js .lazyloaded { opacity: 1; -webkit-transition: opacity 2000ms; transition: opacity 2000ms; }</style>
+<meta name="description" content="Need numbers and figures on all things Targhee? We get it. Find out all of the statistics, season openings, lift hours, and trail summaries for our winter and summer seasons right here." />
+<link rel="canonical" href="https://www.grandtarghee.com/mountain/mountain-info/mountain-stats" />
+<link rel="image_src" href="https://www.grandtarghee.com/sites/default/files/styles/max_2600x2600/public/2025-04/Still%20shots-5.jpg?itok=WtybnQx3" />
+<meta property="og:site_name" content="Grand Targhee" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.grandtarghee.com/mountain/mountain-info/mountain-stats" />
+<meta property="og:title" content="Mountain Stats" />
+<meta property="og:description" content="Need numbers and figures on all things Targhee? We get it. Find out all of the statistics, season openings, lift hours, and trail summaries for our winter and summer seasons right here." />
+<meta property="og:image" content="https://www.grandtarghee.com/sites/default/files/styles/max_2600x2600/public/2025-04/Still%20shots-5.jpg?itok=WtybnQx3" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.grandtarghee.com/#organization",
+            "description": "Book winter \u0026 summer adventures in Teton Valley \u0026 Jackson Hole with Grand Targhee Resort, a year-round basecamp in Wyoming\u0027s Teton Range.",
+            "sameAs": [
+                "https://www.facebook.com/grandtarghee",
+                "https://www.instagram.com/grandtargheeresort",
+                "http://www.linkedin.com/company/grand-targhee-resort",
+                "https://twitter.com/grandtarghee",
+                "https://www.youtube.com/user/GrandTargheeResort"
+            ],
+            "url": "https://www.grandtarghee.com/",
+            "name": "Grand Targhee",
+            "telephone": "+13073532300",
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+13073532300",
+                "email": "info@grandtarghee.com",
+                "url": "https://www.grandtarghee.com/"
+            },
+            "image": {
+                "@type": "ImageObject",
+                "url": "https://www.grandtarghee.com/sites/default/files/styles/max_2600x2600/public/styles/max_2600x2600/public/2026-09/1090db19f9a7d6df4d1b17694702d9575f4d8261.jpg?itok=cLP71q4e"
+            },
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.grandtarghee.com/themes/custom/origin/logo.svg"
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "3300 Ski Hill Rd",
+                "addressLocality": "Alta",
+                "addressRegion": "Wyoming",
+                "postalCode": "83414",
+                "addressCountry": "USA"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://www.grandtarghee.com/mountain/mountain-info/mountain-stats/#webpage",
+            "description": "Need numbers and figures on all things Targhee? We get it. Find out all of the statistics, season openings, lift hours, and trail summaries for our winter and summer seasons right here.",
+            "publisher": {
+                "@type": "Organization",
+                "@id": "https://www.grandtarghee.com/#organization"
+            },
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.grandtarghee.com/#website",
+            "name": "Grand Targhee",
+            "url": "https://www.grandtarghee.com/",
+            "publisher": {
+                "@type": "Organization",
+                "@id": "https://www.grandtarghee.com/#organization"
+            },
+            "inLanguage": "en-US"
+        }
+    ]
+}</script>
+<link rel="icon" href="/core/misc/favicon.ico" type="image/vnd.microsoft.icon" />
+
+    <title>Mountain Stats | Grand Targhee</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_cA8Kh27BGJgCoQJF4m1xRRX8-KuQ7i109SRB-3fpHdA.css?delta=0&amp;language=en&amp;theme=origin&amp;include=eJxFiEkKwzAMRS8koiOV71g4AnlAv16kp2-hlK7eAFf4o8UsCDkD5K3dSDTjr8esJudM-1h2hL9MZnrzoV_IQqIl1kWtuRfi-J9jj7VLOC-rwptP61pAewNPPC91" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_WtO3tXU1Dydf_NbcLl4kLJ4Wou5DBosLks9e0uE9qyw.css?delta=1&amp;language=en&amp;theme=origin&amp;include=eJxFiEkKwzAMRS8koiOV71g4AnlAv16kp2-hlK7eAFf4o8UsCDkD5K3dSDTjr8esJudM-1h2hL9MZnrzoV_IQqIl1kWtuRfi-J9jj7VLOC-rwptP61pAewNPPC91" />
+<link rel="stylesheet" media="all" href="/themes/custom/origin/dist/style.css?v=1.1&amp;tp4kwt" />
+
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="icon" type="image/svg+xml" href="/themes/custom/origin/images/favicon/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/themes/custom/origin/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/themes/custom/origin/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/themes/custom/origin/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/themes/custom/origin/images/favicon/site.webmanifest">
+    <link rel="mask-icon" href="/themes/custom/origin/images/favicon/safari-pinned-tab.svg" color="#003449">
+    <link rel="shortcut icon" href="/themes/custom/origin/images/favicon/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="/themes/custom/origin/images/favicon/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+
+</head>
+
+<body class="path-node page-node-type-page">
+
+            <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P2BVPG9"
+                          height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+    
+        <a href="#main-content" class="center-horizontal pos-fixed opacity-0 button outline skip-link">
+        Skip to main content
+    </a>
+    
+    <div class="d-flex flex-direction-column overflow-hidden layout-container">
+
+    
+<header class="transition-ui pos-fixed w-100 z-index-100 pseudo-before container  season--winter site-header" role="banner">
+    <div class="transition-ui grid-area-main d-flex jc-space-between ai-center z-index-30 header-inner">
+
+        <a href="/" title="Home" rel="home" class="outline-offset logo">
+            
+
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 83"><path d="M27.689 35.234c-6.184 3.718-7.262 12.228-5.974 18.821.047.281.07-.35.258-.911 1.03-3.367 6.817-6.266 9.136-7.599 4.404-2.525 9.018-5.4 11.946-9.633 5.365-7.762 3.56-20.925 1.242-29.435-.047 6.265-1.78 13.607-4.943 19.055-2.506 4.348-7.472 7.154-11.665 9.702ZM45.773 3.11s6.63-.374 12.767 2.525c4.498 2.408 8.292 6.032 11.478 9.983 5.458 6.757 9.768 14.426 13.493 22.258 3.537 7.482 7.145 15.478 14.242 20.294 8.714 5.915 20.216 3.788 29.141 9.329-4.966-7.412-10.612-12.93-17.827-18.213-6.418-4.676-11.759-9.049-15.741-16.016-2.905-5.003-6.184-9.82-9.464-14.59-4.31-6.312-9.135-11.946-16.07-15.383C64.163 1.497 60.837.21 56.01.21c-4.825 0-10.237 2.9-10.237 2.9Z" fill="#003449"/><path d="M59.406 23.263c4.17 1.496 7.941 3.016 10.916 6.406 2.46 2.806 3.28 6.477 4.474 9.914 3.022 8.674 7.262 11.807 10.823 16.576-6.044-1.66-12.017-5.143-15.414-10.544-2.132-3.367-3.045-7.552-4.029-11.363-1.64-6.243-6.77-10.989-6.77-10.989ZM4.263 74.537c.984 0 2.038.397 2.835 1.098a.2.2 0 0 1 .023.304l-.913.982a.246.246 0 0 1-.305 0c-.445-.397-.96-.56-1.522-.56-1.265 0-2.296 1.075-2.296 2.337 0 1.263 1.03 2.315 2.295 2.315.328 0 .68-.047 1.031-.187v-.678h-.726a.21.21 0 0 1-.21-.21v-1.146a.21.21 0 0 1 .21-.21h2.343a.21.21 0 0 1 .21.21v3.11c0 .046-.047.14-.093.186 0 0-1.195.749-2.882.749-2.319 0-4.17-1.824-4.17-4.162a4.14 4.14 0 0 1 4.17-4.138ZM9.182 74.864a.21.21 0 0 1 .21-.21h3.49a2.512 2.512 0 0 1 2.53 2.501c0 1.076-.702 1.917-1.71 2.338l1.594 2.946c.07.14 0 .327-.188.327h-1.546c-.094 0-.164-.047-.187-.093l-1.546-3.063h-.82v2.922a.21.21 0 0 1-.211.21H9.416a.21.21 0 0 1-.21-.21v-7.668h-.024Zm3.537 3.25c.468 0 .89-.445.89-.936a.889.889 0 0 0-.89-.888h-1.71v1.8h1.71v.024ZM16.28 82.463l3.63-7.81c.024-.07.118-.116.188-.116h.117c.07 0 .164.046.188.116l3.63 7.81a.207.207 0 0 1-.187.303h-1.288c-.211 0-.305-.07-.399-.28l-.421-.912h-3.163l-.421.935c-.047.14-.188.28-.422.28h-1.288a.23.23 0 0 1-.164-.326Zm4.778-2.479-.89-1.917-.866 1.917h1.756ZM25.135 74.724a.21.21 0 0 1 .21-.21h.282l4.638 4.441v-4.114a.21.21 0 0 1 .21-.21h1.406a.21.21 0 0 1 .211.21v7.809a.21.21 0 0 1-.21.21h-.188a.333.333 0 0 1-.14-.047l-4.592-4.606v4.326a.21.21 0 0 1-.21.21h-1.383a.21.21 0 0 1-.21-.21l-.024-7.81ZM34.037 74.864a.21.21 0 0 1 .21-.21h2.835c2.25 0 4.076 1.823 4.076 4.044a4.075 4.075 0 0 1-4.076 4.068h-2.834a.21.21 0 0 1-.21-.21v-7.692Zm2.928 6.172c1.312 0 2.272-1.029 2.272-2.361 0-1.31-.96-2.338-2.272-2.338h-1.124v4.7h1.124ZM46.897 76.337h-1.663a.21.21 0 0 1-.21-.21v-1.263a.21.21 0 0 1 .21-.21h5.154a.21.21 0 0 1 .21.21v1.262a.21.21 0 0 1-.21.21h-1.663v6.197a.21.21 0 0 1-.211.21h-1.406a.21.21 0 0 1-.21-.21v-6.196ZM50.668 82.463l3.631-7.81c.024-.07.117-.116.188-.116h.117c.07 0 .164.046.187.116l3.631 7.81a.207.207 0 0 1-.187.303h-1.289c-.21 0-.304-.07-.398-.28l-.422-.912h-3.162l-.422.935c-.046.14-.187.28-.421.28h-1.289a.23.23 0 0 1-.164-.326Zm4.78-2.479-.891-1.917-.867 1.917h1.757ZM59.547 74.864a.21.21 0 0 1 .21-.21h3.468a2.512 2.512 0 0 1 2.53 2.501c0 1.076-.703 1.917-1.71 2.338l1.592 2.946c.07.14 0 .327-.187.327h-1.546c-.094 0-.164-.047-.188-.093L62.17 79.61h-.796v2.922a.21.21 0 0 1-.21.21H59.78a.21.21 0 0 1-.21-.21v-7.668h-.024Zm3.537 3.25c.468 0 .89-.445.89-.936a.889.889 0 0 0-.89-.888h-1.71v1.8h1.71v.024ZM71.049 74.537c.983 0 2.037.397 2.834 1.098a.2.2 0 0 1 .023.304l-.913.982a.246.246 0 0 1-.305 0c-.445-.397-.96-.56-1.522-.56-1.265 0-2.296 1.075-2.296 2.337 0 1.263 1.03 2.315 2.296 2.315.328 0 .679-.047 1.03-.187v-.678h-.75a.21.21 0 0 1-.21-.21v-1.146a.21.21 0 0 1 .21-.21h2.343a.21.21 0 0 1 .211.21v3.11c0 .046-.047.14-.094.186 0 0-1.194.749-2.88.749-2.32 0-4.17-1.824-4.17-4.162a4.175 4.175 0 0 1 4.193-4.138ZM75.732 74.864a.21.21 0 0 1 .211-.21h1.382a.21.21 0 0 1 .211.21v2.922h3.326v-2.922a.21.21 0 0 1 .211-.21h1.382a.21.21 0 0 1 .211.21v7.668a.21.21 0 0 1-.21.21h-1.383a.21.21 0 0 1-.21-.21v-3.039h-3.327v3.04a.21.21 0 0 1-.21.21h-1.383a.21.21 0 0 1-.21-.21v-7.67ZM84.588 74.864a.21.21 0 0 1 .21-.21h4.803a.21.21 0 0 1 .21.21v1.262a.21.21 0 0 1-.21.21h-3.21v1.427h2.648a.21.21 0 0 1 .21.21v1.263a.21.21 0 0 1-.21.21h-2.647v1.567H89.6a.21.21 0 0 1 .21.21v1.263a.21.21 0 0 1-.21.21h-4.802a.21.21 0 0 1-.211-.21v-7.622ZM91.756 74.864a.21.21 0 0 1 .21-.21h4.803a.21.21 0 0 1 .21.21v1.262a.21.21 0 0 1-.21.21h-3.21v1.427h2.648a.21.21 0 0 1 .21.21v1.263a.21.21 0 0 1-.21.21H93.56v1.567h3.209a.21.21 0 0 1 .21.21v1.263a.21.21 0 0 1-.21.21h-4.802a.21.21 0 0 1-.211-.21v-7.622ZM101.852 74.864a.21.21 0 0 1 .21-.21h3.467a2.512 2.512 0 0 1 2.53 2.501c0 1.076-.703 1.917-1.71 2.338l1.593 2.946c.07.14 0 .327-.187.327h-1.546c-.094 0-.164-.047-.188-.093l-1.546-3.063h-.796v2.922a.21.21 0 0 1-.211.21h-1.382a.21.21 0 0 1-.211-.21v-7.668h-.023Zm3.56 3.25c.469 0 .89-.445.89-.936a.889.889 0 0 0-.89-.888h-1.71v1.8h1.71v.024ZM109.535 74.864a.21.21 0 0 1 .211-.21h4.802a.21.21 0 0 1 .211.21v1.262a.21.21 0 0 1-.211.21h-3.209v1.427h2.647a.21.21 0 0 1 .211.21v1.263a.21.21 0 0 1-.211.21h-2.647v1.567h3.209a.21.21 0 0 1 .211.21v1.263a.21.21 0 0 1-.211.21h-4.802a.21.21 0 0 1-.211-.21v-7.622ZM116.234 81.644l.539-.959c.094-.14.305-.116.398-.07.047.024.89.632 1.64.632.469 0 .797-.28.797-.702 0-.49-.399-.865-1.195-1.169-1.007-.397-2.249-1.169-2.249-2.572 0-1.145.89-2.314 2.694-2.314 1.218 0 2.132.608 2.483.865.141.07.117.28.07.374l-.585.888c-.071.117-.281.234-.399.14-.093-.046-.96-.7-1.663-.7-.421 0-.726.28-.726.584 0 .42.351.748 1.265 1.122.914.35 2.342 1.075 2.342 2.642 0 1.192-1.03 2.408-2.74 2.408-1.499 0-2.343-.631-2.624-.888-.094-.07-.14-.117-.047-.28ZM127.009 74.537c2.32 0 4.194 1.87 4.194 4.185 0 2.314-1.851 4.161-4.194 4.161a4.13 4.13 0 0 1-4.169-4.161 4.15 4.15 0 0 1 4.169-4.185Zm0 6.476a2.323 2.323 0 0 0 2.32-2.315c0-1.286-1.055-2.338-2.32-2.338-1.264 0-2.319 1.052-2.319 2.338a2.323 2.323 0 0 0 2.319 2.315ZM132.258 74.864a.21.21 0 0 1 .211-.21h3.467a2.512 2.512 0 0 1 2.529 2.501c0 1.076-.702 1.917-1.71 2.338l1.593 2.946c.071.14 0 .327-.187.327h-1.546c-.094 0-.164-.047-.188-.093l-1.546-3.063h-.796v2.922a.21.21 0 0 1-.211.21h-1.382a.21.21 0 0 1-.211-.21v-7.668h-.023Zm3.56 3.25c.469 0 .891-.445.891-.936a.89.89 0 0 0-.891-.888h-1.71v1.8h1.71v.024ZM141.229 76.337h-1.663a.21.21 0 0 1-.211-.21v-1.263a.21.21 0 0 1 .211-.21h5.154a.21.21 0 0 1 .211.21v1.262a.21.21 0 0 1-.211.21h-1.663v6.197a.21.21 0 0 1-.211.21h-1.406a.21.21 0 0 1-.211-.21v-6.196Z" fill="#003449"/></svg>
+        </a>
+
+        <div id="main-menu" class="transition-ui transition-visibility top-header h-100-header bg-green menu-padding main-menu">
+              <nav role="navigation" aria-labelledby="block-origin-main-menu-menu" id="block-origin-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-origin-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="transition-ui reset d-flex ai-center jc-center menu">
+                          <li class="menu-item menu-item--collapsed">
+                        <button class="reset transition f-size-15 w-100 f-icon" data-url="/" id="main-menu-tickets-passes" aria-controls="submenu-tickets-passes" aria-expanded="false">
+                  <span class="d-inline-block pseudo-after menu-line">
+                      Winter
+                  </span>
+              </button>
+                </li>
+                      <li class="menu-item menu-item--collapsed">
+                        <button class="reset transition f-size-15 w-100 f-icon" data-url="/" id="main-menu-lessons-rentals" aria-controls="submenu-lessons-rentals" aria-expanded="false">
+                  <span class="d-inline-block pseudo-after menu-line">
+                      Summer
+                  </span>
+              </button>
+                </li>
+                      <li class="menu-item menu-item--collapsed menu-item--active-trail">
+                        <button class="reset transition f-size-15 w-100 f-icon" data-url="/" id="main-menu-the-mountain" aria-controls="submenu-the-mountain" aria-expanded="false">
+                  <span class="d-inline-block pseudo-after menu-line">
+                      Mountain
+                  </span>
+              </button>
+                </li>
+                      <li class="menu-item menu-item--collapsed">
+                        <button class="reset transition f-size-15 w-100 f-icon" data-url="/" id="main-menu-plan-your-trip" aria-controls="submenu-plan-your-trip" aria-expanded="false">
+                  <span class="d-inline-block pseudo-after menu-line">
+                      Stay
+                  </span>
+              </button>
+                </li>
+                      <li class="menu-item menu-item--collapsed">
+                        <button class="reset transition f-size-15 w-100 f-icon" data-url="/" id="main-menu-activities-events" aria-controls="submenu-activities-events" aria-expanded="false">
+                  <span class="d-inline-block pseudo-after menu-line">
+                      Events
+                  </span>
+              </button>
+                </li>
+                      <li class="menu-item">
+                        <a class="reset transition f-size-15 w-100 d-block f-icon" href="https://confluencetarghee.com">
+                  <span class="d-inline-block pseudo-after menu-line">
+                      Real Estate
+                  </span>
+              </a>
+                </li>
+        </ul>
+  
+
+
+  </nav>
+
+            <a class="f-icon icon account hide-large f-size-15 t-d-none d-block" href="https://shop.grandtarghee.com/login?ReturnUrl=%2fcustomer%2Finfo" target="_blank">
+                My Account
+            </a>
+        </div>
+
+        <div class="d-flex jc-space-between ai-center utility">
+
+            <a class="f-icon icon account show-large" href="https://shop.grandtarghee.com/login?ReturnUrl=%2fcustomer%2Finfo" target="_blank">
+                <span class="visually-hidden">
+                    My Account
+                </span>
+            </a>
+
+                            
+  <div id="block-current-temp" class="block block-config-pages block-config-pages-block">
+  
+    
+      
+
+<a href="https://www.grandtarghee.com/node/9" class="t-d-none d-block lh-1 t-align-center weather">
+
+  
+<i class="f-icon weather-icon icon-snow" aria-hidden="true"></i>
+
+  <span class="d-block f-size-15 temp">
+      23°
+  </span>
+
+</a>
+
+  </div>
+
+            
+            <a href="https://www.grandtarghee.com/mountain/reports-hours/mountain-report" class="button outline icon mountain">
+                Report
+            </a>
+
+            <button id="main-menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" class="hide-large hamburger hamburger--squeeze">
+                <span class="hamburger-box">
+                    <span class="hamburger-inner">
+                        <span class="visually-hidden">Menu</span>
+                    </span>
+                </span>
+            </button>
+
+        </div>
+
+    </div>
+
+    
+<div class="transition-ui pos-absolute z-index-20 top-header bg-random bg-blue w-100vw h-100-header submenus">
+
+    <button tabindex="-1" aria-hidden="true" class="reset hide-medium pos-absolute d-flex ai-flex-start jc-center h-100 f-icon back">
+        <span class="visually-hidden">
+            Back
+        </span>
+    </button>
+
+    
+        <div id="submenu-the-mountain" class="transition-ui transition-visibility visibility-hidden pos-absolute h-100-header menu-padding submenu" aria-labelledby="main-menu-the-mountain">
+              <nav role="navigation" aria-labelledby="block-submenu-the-mountain-menu" id="block-submenu-the-mountain" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-submenu-the-mountain-menu">Submenu - The Mountain</h2>
+  
+
+        
+              <ul class="reset transition-ui d-flex f-size-15 menu">
+                    <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Reports &amp; Hours</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/mountain/reports-hours/mountain-report" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/915">Mountain Report</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/mountain/reports-hours/lifts-trails-report" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/8">Lifts &amp; Trails Report</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/mountain/reports-hours/hours-of-operation" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/13">Hours of Operation</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded menu-item--active-trail">
+                      <h4 class="h6">Mountain Info</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/mountain/mountain-info/trail-maps" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/16">Trail Maps</a>
+                </li>
+                <li class="menu-item menu-item--active-trail">
+                      <a href="/mountain/mountain-info/mountain-stats" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line is-active" data-drupal-link-system-path="node/15" aria-current="page">Mountain Stats</a>
+                </li>
+                <li class="menu-item menu-item--collapsed">
+                      <a href="/mountain/mountain-info/mountain-safety" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/18">Mountain Safety</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/future-vision" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/806">Future Vision of The &#039;Ghee</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/mountain/mountain-info/tales-from-targhee" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/6">Tales from Targhee</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Retail</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/mountain/retail/all-on-mountain-retail" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/28">All On-Mountain Retail</a>
+                </li>
+                <li class="menu-item">
+                      <a href="https://ridethetetons.com/collections/all" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line">The Ghee Shop</a>
+                </li>
+        </ul>
+  
+                </li>
+        </ul>
+  
+
+
+  </nav>
+    
+    <div class="paragraph paragraph--type--menu-cta paragraph--view-mode--full menu-cta" id="paragraph-1203">
+        <div class="bg-random bg-pattern bg-line line-right line-short bg-box image">
+                
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                            >
+
+            
+                                    
+    
+
+
+<article class="media media--type-image media--view-mode-default">
+    
+
+    
+        
+            
+                
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                            >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="434" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/webcam.webp?itok=yaQ8vcGX 320w, /sites/default/files/styles/scale_480/public/2026-11/webcam.webp?itok=_C-nFKs3 480w, /sites/default/files/styles/scale_640/public/2026-11/webcam.webp?itok=NHfx-gwq 640w, /sites/default/files/styles/scale_800/public/2026-11/webcam.webp?itok=qewEQrrt 800w, /sites/default/files/styles/scale_1024/public/2026-11/webcam.webp?itok=V7K6qF75 1024w, /sites/default/files/styles/scale_1280/public/2026-11/webcam.webp?itok=7e39ZP2d 1280w, /sites/default/files/styles/scale_1440/public/2026-11/webcam.webp?itok=E142QQUo 1440w, /sites/default/files/styles/scale_1920/public/2026-11/webcam.webp?itok=4vvQQzS3 1728w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="434" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/webcam.jpg?itok=yaQ8vcGX 320w, /sites/default/files/styles/scale_480/public/2026-11/webcam.jpg?itok=_C-nFKs3 480w, /sites/default/files/styles/scale_640/public/2026-11/webcam.jpg?itok=NHfx-gwq 640w, /sites/default/files/styles/scale_800/public/2026-11/webcam.jpg?itok=qewEQrrt 800w, /sites/default/files/styles/scale_1024/public/2026-11/webcam.jpg?itok=V7K6qF75 1024w, /sites/default/files/styles/scale_1280/public/2026-11/webcam.jpg?itok=7e39ZP2d 1280w, /sites/default/files/styles/scale_1440/public/2026-11/webcam.jpg?itok=E142QQUo 1440w, /sites/default/files/styles/scale_1920/public/2026-11/webcam.jpg?itok=4vvQQzS3 1728w" data-sizes="auto"/>
+                  <img loading="lazy" width="1440" height="782" data-x="50" data-y="50" data-parent-container=".media" data-parent-fit="cover" data-aspectratio="1.8422174840085" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Snow-covered ski resort with chairlifts, buildings, and pine trees at sunset" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-11/webcam.jpg?itok=E142QQUo" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/webcam.jpg?itok=yaQ8vcGX 320w, /sites/default/files/styles/scale_480/public/2026-11/webcam.jpg?itok=_C-nFKs3 480w, /sites/default/files/styles/scale_640/public/2026-11/webcam.jpg?itok=NHfx-gwq 640w, /sites/default/files/styles/scale_800/public/2026-11/webcam.jpg?itok=qewEQrrt 800w, /sites/default/files/styles/scale_1024/public/2026-11/webcam.jpg?itok=V7K6qF75 1024w, /sites/default/files/styles/scale_1280/public/2026-11/webcam.jpg?itok=7e39ZP2d 1280w, /sites/default/files/styles/scale_1440/public/2026-11/webcam.jpg?itok=E142QQUo 1440w, /sites/default/files/styles/scale_1920/public/2026-11/webcam.jpg?itok=4vvQQzS3 1728w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+        </div>
+        <a href="/mountain/reports-hours/webcams" class="button">Peek the Live Web Cams</a>
+    </div>
+
+        </div>
+
+    
+        <div id="submenu-plan-your-trip" class="transition-ui transition-visibility visibility-hidden pos-absolute h-100-header menu-padding submenu" aria-labelledby="main-menu-plan-your-trip">
+              <nav role="navigation" aria-labelledby="block-submenu-plan-your-trip-menu" id="block-submenu-plan-your-trip" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-submenu-plan-your-trip-menu">Submenu - Plan Your Trip</h2>
+  
+
+        
+              <ul class="reset transition-ui d-flex f-size-15 menu">
+                    <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Accommodation</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/stay/accommodation/teewinot-lodge" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/80">Teewinot Lodge</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/accommodation/targhee-lodge" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/81">Targhee Lodge</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/accommodation/sioux-two-bedroom-suites" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/104">Sioux Two Bedroom Suites</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/accommodation/sioux-loft-suites" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/107">Sioux Loft Suites</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/accommodation/sioux-studio-suites" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/105">Sioux Studio Suites</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/accommodation/the-tower-suite" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/106">The Tower Suite</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/accommodation/see-all-slopeside-lodging" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/4">See All Slopeside Lodging</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/accommodation/camping" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/950">Camping</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Getting Here</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/stay/getting-here/getting-to-the-ghee" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/894">Getting to the Ghee</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/getting-here/teton-valley-shuttle-service" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/29">Teton Valley Shuttle Service</a>
+                </li>
+                <li class="menu-item menu-item--collapsed">
+                      <a href="/stay/getting-here/airport-shuttle" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/502">Airport Shuttle</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/getting-here/ride-gtr" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/519">Ride GTR</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/getting-here/parking-travel-report" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/12">Parking &amp; Travel Report</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/getting-here/mellowstone" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/809">Mellowstone</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Dining</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/stay/dining/powder-cache" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/99">Powder Cache</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/dining/snorkels-cafe" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/462">Snorkels Cafe</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/dining/the-mother-truck" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/517">The Mother Truck</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/dining/the-trap-bar-grill" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/98">The Trap Bar &amp; Grill</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/dining/wild-bills-grill" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/463">Wild Bill&#039;s Grill</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/stay/dining/the-general-store" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/464">The General Store</a>
+                </li>
+                <li class="menu-item menu-item--collapsed">
+                      <a href="/stay/dining/see-all-dining-options" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/5">See All Dining Options</a>
+                </li>
+        </ul>
+  
+                </li>
+        </ul>
+  
+
+
+  </nav>
+    
+    <div class="paragraph paragraph--type--menu-cta paragraph--view-mode--full menu-cta" id="paragraph-1204">
+        <div class="bg-random bg-pattern bg-line line-right line-short bg-box image">
+                
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                            >
+
+            
+                                    
+    
+
+
+<article class="media media--type-image media--view-mode-default">
+    
+
+    
+        
+            
+                
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                            >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="800" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/stay.webp?itok=KdSvhLSx 320w, /sites/default/files/styles/scale_480/public/2026-11/stay.webp?itok=hw8jWhQJ 480w, /sites/default/files/styles/scale_640/public/2026-11/stay.webp?itok=srYTll2j 640w, /sites/default/files/styles/scale_800/public/2026-11/stay.webp?itok=FeKo08t6 800w, /sites/default/files/styles/scale_1024/public/2026-11/stay.webp?itok=T8NjE5PC 1024w, /sites/default/files/styles/scale_1920/public/2026-11/stay.webp?itok=BOI7hL-2 1080w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="800" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/stay.png?itok=KdSvhLSx 320w, /sites/default/files/styles/scale_480/public/2026-11/stay.png?itok=hw8jWhQJ 480w, /sites/default/files/styles/scale_640/public/2026-11/stay.png?itok=srYTll2j 640w, /sites/default/files/styles/scale_800/public/2026-11/stay.png?itok=FeKo08t6 800w, /sites/default/files/styles/scale_1024/public/2026-11/stay.png?itok=T8NjE5PC 1024w, /sites/default/files/styles/scale_1920/public/2026-11/stay.png?itok=BOI7hL-2 1080w" data-sizes="auto"/>
+                  <img loading="lazy" width="1080" height="1080" data-x="50" data-y="50" data-parent-container=".media" data-parent-fit="cover" data-aspectratio="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Cozy living room with gray sofas, stone fireplace, and built-in wooden shelves." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-11/stay.png?itok=BHPLI0HF" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/stay.png?itok=KdSvhLSx 320w, /sites/default/files/styles/scale_480/public/2026-11/stay.png?itok=hw8jWhQJ 480w, /sites/default/files/styles/scale_640/public/2026-11/stay.png?itok=srYTll2j 640w, /sites/default/files/styles/scale_800/public/2026-11/stay.png?itok=FeKo08t6 800w, /sites/default/files/styles/scale_1024/public/2026-11/stay.png?itok=T8NjE5PC 1024w, /sites/default/files/styles/scale_1920/public/2026-11/stay.png?itok=BOI7hL-2 1080w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+        </div>
+        <a href="/stay/accommodation/packages-specials" class="button">Lodging Packages &amp; Specials</a>
+    </div>
+
+        </div>
+
+    
+        <div id="submenu-lessons-rentals" class="transition-ui transition-visibility visibility-hidden pos-absolute h-100-header menu-padding submenu" aria-labelledby="main-menu-lessons-rentals">
+              <nav role="navigation" aria-labelledby="block-submenu-lessons-rentals-menu" id="block-submenu-lessons-rentals" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-submenu-lessons-rentals-menu">Submenu - Lessons &amp; Rentals</h2>
+  
+
+        
+              <ul class="reset transition-ui d-flex f-size-15 menu">
+                    <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Tickets &amp; Passes</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/summer/tickets-passes/bike-park-lift-tickets" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/43">Bike Park Lift Tickets</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/summer/tickets-passes/bike-park-season-passes" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/47">Bike Park Season Passes</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/summer/tickets-passes/scenic-chairlift-rides-tickets" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/44">Scenic Chairlift Rides &amp; Tickets</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Lessons &amp; Rentals</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/activities/bike-park" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/492">Bike Park</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/summer/lessons-rentals/bike-lessons-camps" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/487">Bike Lessons &amp; Camps</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/summer/lessons-rentals/bike-rentals-at-the-habitat" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/889">Bike Rentals at The Habitat</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Other Activities</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/summer/other-activities/summer-activity-finder" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/53">Summer Activity Finder</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/activities/freds-adventure-camp" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/493">Fred&#039;s Adventure Camp</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/activities-events/activity-finder/scenic-chair-lift-rides" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/500">Scenic Chairlift Rides</a>
+                </li>
+        </ul>
+  
+                </li>
+        </ul>
+  
+
+
+  </nav>
+    
+    <div class="paragraph paragraph--type--menu-cta paragraph--view-mode--full menu-cta" id="paragraph-1202">
+        <div class="bg-random bg-pattern bg-line line-right line-short bg-box image">
+                
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                            >
+
+            
+                                    
+    
+
+
+<article class="media media--type-image media--view-mode-default">
+    
+
+    
+        
+            
+                
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                            >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="703" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/summer.webp?itok=ssSPEber 320w, /sites/default/files/styles/scale_480/public/2026-11/summer.webp?itok=xkBsYdl9 480w, /sites/default/files/styles/scale_640/public/2026-11/summer.webp?itok=MPnjUxah 640w, /sites/default/files/styles/scale_800/public/2026-11/summer.webp?itok=b8Eq3DWl 800w, /sites/default/files/styles/scale_1024/public/2026-11/summer.webp?itok=cwp1r9qL 1024w, /sites/default/files/styles/scale_1920/public/2026-11/summer.webp?itok=RPtiKyCF 1068w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="703" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/summer.png?itok=ssSPEber 320w, /sites/default/files/styles/scale_480/public/2026-11/summer.png?itok=xkBsYdl9 480w, /sites/default/files/styles/scale_640/public/2026-11/summer.png?itok=MPnjUxah 640w, /sites/default/files/styles/scale_800/public/2026-11/summer.png?itok=b8Eq3DWl 800w, /sites/default/files/styles/scale_1024/public/2026-11/summer.png?itok=cwp1r9qL 1024w, /sites/default/files/styles/scale_1920/public/2026-11/summer.png?itok=RPtiKyCF 1068w" data-sizes="auto"/>
+                  <img loading="lazy" width="1068" height="938" data-x="50" data-y="50" data-parent-container=".media" data-parent-fit="cover" data-aspectratio="1.138592750533" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Person in a swimsuit stands at the edge of an outdoor pool with arms outstretched." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-11/summer.png?itok=FdKdT9e-" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/summer.png?itok=ssSPEber 320w, /sites/default/files/styles/scale_480/public/2026-11/summer.png?itok=xkBsYdl9 480w, /sites/default/files/styles/scale_640/public/2026-11/summer.png?itok=MPnjUxah 640w, /sites/default/files/styles/scale_800/public/2026-11/summer.png?itok=b8Eq3DWl 800w, /sites/default/files/styles/scale_1024/public/2026-11/summer.png?itok=cwp1r9qL 1024w, /sites/default/files/styles/scale_1920/public/2026-11/summer.png?itok=RPtiKyCF 1068w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+        </div>
+        <a href="/stay/accommodation/packages-specials" class="button">Lodging Packages &amp; Specials</a>
+    </div>
+
+        </div>
+
+    
+        <div id="submenu-tickets-passes" class="transition-ui transition-visibility visibility-hidden pos-absolute h-100-header menu-padding submenu" aria-labelledby="main-menu-tickets-passes">
+              <nav role="navigation" aria-labelledby="block-submenu-tickets-passes-menu" id="block-submenu-tickets-passes" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-submenu-tickets-passes-menu">Submenu - Tickets &amp; Passes</h2>
+  
+
+        
+              <ul class="reset transition-ui d-flex f-size-15 menu">
+                    <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Tickets &amp; Passes</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/winter/tickets-passes/winter-lift-tickets" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/944">Winter Lift Tickets</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/winter/tickets-passes/winter-season-passes" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/945">Winter Season Passes</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/winter/tickets-passes/mountain-collective-pass" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/949">Mountain Collective Pass</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/winter/tickets-passes/gift-cards" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/49">Gift Cards</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Lessons &amp; Rentals</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/winter/lessons-rentals/ski-snowboard-lessons" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/7">Ski &amp; Snowboard Lessons</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/winter/lessons-rentals/season-long-programs" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/505">Season-long Programs</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/winter/lessons-rentals/ski-snowboard-rentals" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/947">Ski &amp; Snowboard Rentals</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/winter/lessons-rentals/winter-daycare" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/32">Winter Daycare</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Other Activities</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/winter/other-activities/winter-activity-finder" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/2">Winter Activity Finder</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/activities/nordic-skiing" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/507">Nordic Skiing</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/activities/snowshoeing-0" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/503">Snowshoeing</a>
+                </li>
+        </ul>
+  
+                </li>
+        </ul>
+  
+
+
+  </nav>
+    
+    <div class="paragraph paragraph--type--menu-cta paragraph--view-mode--full menu-cta" id="paragraph-1201">
+        <div class="bg-random bg-pattern bg-line line-right line-short bg-box image">
+                
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                            >
+
+            
+                                    
+    
+
+
+<article class="media media--type-image media--view-mode-default">
+    
+
+    
+        
+            
+                
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                            >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.webp?itok=Yi-BRqTo 320w, /sites/default/files/styles/scale_480/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.webp?itok=FBh8zWGa 480w, /sites/default/files/styles/scale_640/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.webp?itok=B5tzIOO4 640w, /sites/default/files/styles/scale_800/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.webp?itok=4jgqisIF 800w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.jpg?itok=Yi-BRqTo 320w, /sites/default/files/styles/scale_480/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.jpg?itok=FBh8zWGa 480w, /sites/default/files/styles/scale_640/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.jpg?itok=B5tzIOO4 640w, /sites/default/files/styles/scale_800/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.jpg?itok=4jgqisIF 800w" data-sizes="auto"/>
+                  <img loading="lazy" width="800" height="533" data-x="50" data-y="50.093808630394" data-parent-container=".media" data-parent-fit="cover" data-aspectratio="1.5009380863039" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Snow-covered mountain ski resort with colorful lodge buildings." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.jpg?itok=0MUereOv" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.jpg?itok=Yi-BRqTo 320w, /sites/default/files/styles/scale_480/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.jpg?itok=FBh8zWGa 480w, /sites/default/files/styles/scale_640/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.jpg?itok=B5tzIOO4 640w, /sites/default/files/styles/scale_800/public/2026-11/7ef72bda7376fc928681a343b062a725c0304689.jpg?itok=4jgqisIF 800w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+        </div>
+        <a href="/stay/accommodation/packages-specials" class="button">Lodging Packages &amp; Specials</a>
+    </div>
+
+        </div>
+
+    
+        <div id="submenu-activities-events" class="transition-ui transition-visibility visibility-hidden pos-absolute h-100-header menu-padding submenu" aria-labelledby="main-menu-activities-events">
+              <nav role="navigation" aria-labelledby="block-submenu-activities-events-menu" id="block-submenu-activities-events" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-submenu-activities-events-menu">Submenu - Activities &amp; Events</h2>
+  
+
+        
+              <ul class="reset transition-ui d-flex f-size-15 menu">
+                    <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Music &amp; Festivals</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/targheefest" title="July 10-11" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/853">Targhee Fest</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Groups &amp; Weddings</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/winter/tickets-passes/groups" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/951">Group Information</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/events/groups-weddings/meeting-event-space" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/57">Meeting &amp; Event Space</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/events/groups-weddings/grand-targhee-weddings" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/953">Grand Targhee Weddings</a>
+                </li>
+        </ul>
+  
+                </li>
+                <li class="menu-item menu-item--expanded">
+                      <h4 class="h6">Mountain Events</h4>
+                          <ul class="reset">
+                    <li class="menu-item">
+                      <a href="/events/mountain-events/event-calendar" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/3">Event Calendar</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/events/mountain-events/event-photography" title="Event Photography" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/708">Event Photography</a>
+                </li>
+        </ul>
+  
+                </li>
+        </ul>
+  
+
+
+  </nav>
+
+        </div>
+
+    
+        <div id="submenu-groups-weddings" class="transition-ui transition-visibility visibility-hidden pos-absolute h-100-header menu-padding submenu" aria-labelledby="main-menu-groups-weddings">
+              <nav role="navigation" aria-labelledby="block-submenu-groups-weddings-menu" id="block-submenu-groups-weddings" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-submenu-groups-weddings-menu">Submenu - Groups &amp; Weddings</h2>
+  
+
+        
+              <ul class="reset transition-ui d-flex f-size-15 menu">
+                    <li class="menu-item">
+                      <a href="/winter/tickets-passes/groups" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/951">Group Information</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/events/groups-weddings/meeting-event-space" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/57">Meeting &amp; Event Space</a>
+                </li>
+                <li class="menu-item">
+                      <a href="/events/groups-weddings/grand-targhee-weddings" class="d-inline-block f-s-15 pseudo-after outline-offset menu-line" data-drupal-link-system-path="node/953">Grand Targhee Weddings</a>
+                </li>
+        </ul>
+  
+
+
+  </nav>
+
+        </div>
+
+    
+</div>
+
+</header>
+
+
+    
+
+
+    <main id="main-content" role="main"
+          class="overflow-hidden transition-ui  main-content">
+
+        <div class=" layout-content">
+
+            
+                    
+    
+
+    <div class="region region-content">
+        
+  <div id="block-origin-content" class="block block-system block-system-main-block">
+  
+    
+      
+    
+
+
+
+<article id="node-15"  data-history-node-id="15" class="node node--type-page node--view-mode-full has-hero-image">
+
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+
+            
+
+
+<div class="container pseudo-before p-v-2 bg-blue bg-random bg-topo overflow-hidden hero  with-image ">
+    <div class="grid-area-main pos-relative z-index-20">
+
+        
+                    <div class="container-offset-right cover media-no-shadow fade-in image">
+                    
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-main-image field--type-entity-reference field--label-hidden field__item"
+                            >
+
+            
+                                    
+    
+
+
+<article class="media media--type-image media--view-mode-default">
+    
+
+    
+        
+            
+                
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                            >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="566" data-srcset="/sites/default/files/styles/scale_320/public/2025-04/Still%20shots-5.webp?itok=QEmd37tX 320w, /sites/default/files/styles/scale_480/public/2025-04/Still%20shots-5.webp?itok=Pr1tMIVl 480w, /sites/default/files/styles/scale_640/public/2025-04/Still%20shots-5.webp?itok=vgVe2tWL 640w, /sites/default/files/styles/scale_800/public/2025-04/Still%20shots-5.webp?itok=MofM4VXr 800w, /sites/default/files/styles/scale_1024/public/2025-04/Still%20shots-5.webp?itok=qQcrImf6 1024w, /sites/default/files/styles/scale_1280/public/2025-04/Still%20shots-5.webp?itok=fyjPdnXP 1280w, /sites/default/files/styles/scale_1440/public/2025-04/Still%20shots-5.webp?itok=LrK1DuFU 1440w, /sites/default/files/styles/scale_1920/public/2025-04/Still%20shots-5.webp?itok=askLXwqZ 1920w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="566" data-srcset="/sites/default/files/styles/scale_320/public/2025-04/Still%20shots-5.jpg?itok=QEmd37tX 320w, /sites/default/files/styles/scale_480/public/2025-04/Still%20shots-5.jpg?itok=Pr1tMIVl 480w, /sites/default/files/styles/scale_640/public/2025-04/Still%20shots-5.jpg?itok=vgVe2tWL 640w, /sites/default/files/styles/scale_800/public/2025-04/Still%20shots-5.jpg?itok=MofM4VXr 800w, /sites/default/files/styles/scale_1024/public/2025-04/Still%20shots-5.jpg?itok=qQcrImf6 1024w, /sites/default/files/styles/scale_1280/public/2025-04/Still%20shots-5.jpg?itok=fyjPdnXP 1280w, /sites/default/files/styles/scale_1440/public/2025-04/Still%20shots-5.jpg?itok=LrK1DuFU 1440w, /sites/default/files/styles/scale_1920/public/2025-04/Still%20shots-5.jpg?itok=askLXwqZ 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="1440" height="1019" data-x="50" data-y="50.023551577956" data-parent-container=".media" data-parent-fit="cover" data-aspectratio="1.4130946773434" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Skier in deep snow, surrounded by snow-covered trees." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2025-04/Still%20shots-5.jpg?itok=LrK1DuFU" data-srcset="/sites/default/files/styles/scale_320/public/2025-04/Still%20shots-5.jpg?itok=QEmd37tX 320w, /sites/default/files/styles/scale_480/public/2025-04/Still%20shots-5.jpg?itok=Pr1tMIVl 480w, /sites/default/files/styles/scale_640/public/2025-04/Still%20shots-5.jpg?itok=vgVe2tWL 640w, /sites/default/files/styles/scale_800/public/2025-04/Still%20shots-5.jpg?itok=MofM4VXr 800w, /sites/default/files/styles/scale_1024/public/2025-04/Still%20shots-5.jpg?itok=qQcrImf6 1024w, /sites/default/files/styles/scale_1280/public/2025-04/Still%20shots-5.jpg?itok=fyjPdnXP 1280w, /sites/default/files/styles/scale_1440/public/2025-04/Still%20shots-5.jpg?itok=LrK1DuFU 1440w, /sites/default/files/styles/scale_1920/public/2025-04/Still%20shots-5.jpg?itok=askLXwqZ 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+
+
+            </div>
+        
+        <div class="d-flex t-align-right ai-flex-end flex-direction-column z-index-20 copy">
+            <h1>Mountain Stats</h1>
+        </div>
+
+    </div>
+</div>
+    
+
+    
+
+    
+
+            
+    <div class="row node-content">
+
+                    <div class="fade-in container body">
+                <div class="inner-grid">
+                    <div class="content-container rte">
+                                                
+                            
+
+    
+
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden rte field__item"
+                            >
+
+            
+                                    <p>We’re a year-round mountain resort found on the western slope of the Tetons in Alta, Wyoming. Located in the Caribou-Targhee National Forest, we two-step in light powder snow all winter long—more than 500 inches annually, but who’s counting? With our lack of lift lines, you can spend your days cutting laps from top to bottom, making the most of our deep snow, varied terrain for every skier and rider, Teton Valley scenery, and western hospitality.&nbsp;</p><p>And in the summer, you can rip ribbons of dirt on two wheels or hike across sprawling ridgelines, taking in the Tetons from every angle. If adventure has a home, this might just be it.&nbsp;</p><p>It’s a damn fine place.&nbsp;But don’t just take our word for it.&nbsp;&nbsp;&nbsp;&nbsp;</p><h3>SEASON OPENINGS&nbsp;</h3><p><strong>Winter Season 26/27:</strong><br>November 20, 2026 – April 18, 2027</p><p><strong>Summer Season 2027:</strong><br>June 11, 2027 – September 12, 2027</p><p>&nbsp;</p>
+                
+            
+            </div>
+
+        
+    
+
+
+
+                                                
+                        
+                    </div>
+                </div>
+            </div>
+        
+        
+
+                        
+
+    
+
+
+
+    
+        <div class="field field--name-field-paragraphs field--type-entity-reference-revisions field--label-hidden row row-padding p-t-0 field__items">
+
+            
+            
+                
+                                                                                    
+                                            <div class="field__item paragraph-single-column-copy row row-margin-offset-bottom">
+                            
+    
+    
+
+
+    
+
+
+    <div class="paragraph paragraph--type--single-column-copy paragraph--view-mode--default heading--above width--normal bg-random bg-blue row-padding accordion container" id="paragraph-130">
+        <div class="fade-in inner-grid ">
+
+                            <div class="content-container wide">
+                    
+                        
+
+    
+
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                            >
+
+            
+                                    <h3><strong>Winter Mountain Stats</strong></h3><ul><li><strong>Total Acreage:</strong> 2,602</li><li><strong>Annual Average Snowfall: </strong>500+ inches/41+ feet</li><li><strong>Vertical Drop: </strong>2,270 feet</li><li><strong>Base Area Elevation:</strong> 7,851 feet</li><li><strong>Number of Lifts: </strong>6</li><li><strong>Terrain:&nbsp;</strong>10% beginner, 45% intermediate, 30% advanced, 15% expert</li></ul><h3><strong>Winter Lift Hours</strong></h3><ul><li><strong>Dreamcatcher</strong>: 9:00am – 4:00pm daily (conditions permitting)</li><li><strong>Shoshone</strong>: 9:00am – 4:00pm daily (conditions permitting)</li><li><strong>Huckleberry</strong>: 9:00am – 4:00pm daily (conditions permitting)</li><li><strong>Blackfoot</strong>: 9:00am – 3:30pm daily (conditions permitting)</li><li><strong>Sacajawea</strong>: 9:00am – 3:45pm daily (conditions permitting)</li><li><strong>Colter:</strong>&nbsp;9:00am – 3:30pm daily (conditions permitting)</li></ul><p>Please note: Unattended gear in lift lines is not permitted. Any gear left unattended will be removed.&nbsp;</p><h3><strong>Fred’s Mountain</strong></h3><ul><li>2,176-foot vertical drop</li><li>3 quad chairs (1 high-speed) and 1 Magic Carpet Conveyor Lift</li><li>Summit elevation 9862 feet</li><li>Longest run at the resort: 2.7 miles (Teton Vista Traverse)</li></ul><h3><strong>Peaked Mountain</strong></h3><ul><li>2,180-foot vertical drop</li><li>1 high-speed six-pack chair, 1 high-speed quad chair</li><li>Summit elevation 9,830 feet</li></ul><h3><strong>Mary’s Nipple</strong></h3><ul><li>In-bounds, hike-only terrain</li><li>Summit elevation 9,920 feet</li></ul><p>&nbsp;</p><h3><strong>Summer Mountain Stats</strong></h3><h6><strong>SHOSHONE DH TRAILS</strong></h6><ul><li>2.8 miles of trails&nbsp;</li></ul><h6><strong>DREAMCATCHER DH TRAILS</strong></h6><ul><li>15.2 miles of trails&nbsp;</li></ul><h6><strong>SKILL LEVEL FOR ALL DH TRAILS</strong></h6><ul><li>6% Beginner</li><li>51% Intermediate</li><li>43% Advanced&nbsp;</li></ul><h6><strong>CROSSCOUNTRY BIKE/HIKING TRAILS&nbsp;</strong></h6><ul><li>Greenhorn Trailhead: 7.75 miles of trails</li><li>Peaked Trailhead: 20.5 miles of trails</li><li>Rick’s Basin Trailhead:&nbsp; 21.9 miles of trails&nbsp;</li></ul><h6><strong>HIKING ONLY TRAILS</strong>&nbsp;</h6><ul><li>8 miles of hiking-only trails</li></ul><h3><strong>Summer Lift Hours</strong></h3><h6><strong>DREAMCATCHER</strong></h6><ul><li>7 days a week</li><li><strong>Scenic Chair Ride Hours:</strong> 9:00am – 5:00pm</li><li><strong>Downhill Bike Hours:</strong> 10:00am - 5:00pm</li></ul><h6><strong>SHOSHONE</strong>&nbsp;- BIKING ONLY</h6><ul><li>7 days a week</li><li>10:00am – 5:00pm</li></ul>
+                
+            
+            </div>
+
+        
+    
+
+
+
+                </div>
+            
+        </div>
+    </div>
+
+                        </div>
+                    
+                
+            
+            
+        </div>
+
+    
+
+
+
+        
+    </div>
+
+    
+
+    
+
+            
+
+
+
+    
+
+    
+
+    
+
+    
+
+
+</article>
+
+
+
+  </div>
+
+    </div>
+
+
+                
+        </div>
+    </main>
+
+    
+
+  <div id="block-alert-bar" class="pos-fixed transition-ui w-100 z-index-100 block block-config-pages block-config-pages-block">
+  
+    
+      
+
+<div class="config_pages config_pages--type--alert-bar config_pages--view-mode--full config_pages--alert-bar--full with-close container bg-red p-v-1 t-align-center t-micetype rte">
+
+    <div class="pos-relative grid-area-main">
+
+            
+
+
+
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy field--type-text-long field--label-hidden field__item"
+                            >
+
+            
+                                    <div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><p><span>Dreamcatcher and Blackfoot open TOMORROW (Sunday, Nov. 29). &nbsp;</span><strong>Early-season conditions exist. Ski and ride with caution, and watch for hidden hazards. </strong><span>Uphill Travel will remain CLOSED while we prepare additional terrain for opening.&nbsp;</span></p></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div>
+                
+            
+            </div>
+
+        
+    
+
+
+
+
+                <button type="button" class="pos-absolute reset f-icon close" aria-controls="block-alert-bar">
+            <span class="visibility-hidden">Close</span>
+        </button>
+        
+    </div>
+
+</div>
+
+  </div>
+
+
+<footer class="container transition-ui row-padding rte bg-green site-footer" role="contentinfo">
+    <div class="inner-grid">
+
+        <div class="grid-inner-full newsletter">
+            
+<div id="block-newsletter" class="block block-config-pages block-config-pages-block">
+  
+      <h5>
+      Newsletter
+    </h5>
+    
+      <div class="config_pages config_pages--type--footer config_pages--view-mode--newsletter config_pages--footer--newsletter">
+      
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-newsletter field--type-string-long field--label-hidden field__item"
+                            >
+
+            
+                                    Stay up-to-date with Grand Targhee
+                
+            
+            </div>
+
+        
+    
+
+
+
+</div>
+
+  </div>
+
+            <p>
+                <a href="/newsletter-signup" class="button outline icon email">Sign Up Now</a>
+            </p>
+            
+  <div id="block-text-numbers" class="block block-config-pages block-config-pages-block">
+  
+    
+      <div class="config_pages config_pages--type--footer config_pages--view-mode--text-numbers config_pages--footer--text-numbers">
+  
+</div>
+
+  </div>
+
+        </div>
+
+        <div class="grid-inner-full contact">
+            
+<div id="block-contact-information" class="block block-config-pages block-config-pages-block">
+  
+      <h5>
+      Contact Us
+    </h5>
+    
+      <div class="config_pages config_pages--type--footer config_pages--view-mode--contact config_pages--footer--contact">
+      
+
+
+
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-address field--type-text-long field--label-hidden field__item"
+                            >
+
+            
+                                    <p>Grand Targhee Resort<br>3300 Ski Hill Rd<br>Alta, WY 83414</p>
+                
+            
+            </div>
+
+        
+    
+
+
+    
+
+    
+
+
+
+    
+        <div class="field field--name-field-phone field--type-link field--label-hidden icon-text phone m-v-base field__items">
+
+            
+            
+                
+                                        
+                                            <div class="field__item">
+                            <a href="tel:+13073532300">307-353-2300</a>
+                        </div>
+                    
+                
+                                        
+                                            <div class="field__item">
+                            <a href="tel:+18008274433">800.TARGHEE</a>
+                        </div>
+                    
+                
+            
+            
+        </div>
+
+    
+
+
+    
+
+
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-email field--type-email field--label-hidden field__item"
+                            >
+
+            
+                                    <a href="mailto:info@grandtarghee.com">info@grandtarghee.com</a>
+                
+            
+            </div>
+
+        
+    
+
+
+
+</div>
+
+  </div>
+
+              <nav role="navigation" aria-labelledby="block-contact-menu-menu" id="block-contact-menu" class="block block-menu navigation menu--contact-menu">
+            
+  <h2 class="visually-hidden" id="block-contact-menu-menu">Contact Menu</h2>
+  
+
+        
+              <ul class="menu reset f-size-15 lh-2">
+                    <li class="menu-item">
+        <a href="/mountain/reports-hours/hours-of-operation" class="d-inline-block outline-offset" data-drupal-link-system-path="node/13">Hours of Operation</a>
+              </li>
+                <li class="menu-item">
+        <a href="/travel-insurance" class="d-inline-block outline-offset" data-drupal-link-system-path="node/77">Travel Insurance</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+              <nav role="navigation" aria-labelledby="block-social-menu" id="block-social" class="block block-menu navigation menu--social">
+            
+  <h2 class="visually-hidden" id="block-social-menu">Social</h2>
+  
+
+        
+              <ul class="reset d-flex ai-center menu">
+                    <li class="menu-item">
+        <a href="https://www.facebook.com/grandtarghee" target="_blank" class="f-icon d-inline-block border-radius-full outline-offset"><span class="visually-hidden">Facebook</span></a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.instagram.com/grandtargheeresort/" target="_blank" class="f-icon d-inline-block border-radius-full outline-offset"><span class="visually-hidden">Instagram</span></a>
+              </li>
+                <li class="menu-item">
+        <a href="http://www.linkedin.com/company/grand-targhee-resort" target="_blank" class="f-icon d-inline-block border-radius-full outline-offset"><span class="visually-hidden">LinkedIn</span></a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.youtube.com/user/GrandTargheeResort" target="_blank" class="f-icon d-inline-block border-radius-full outline-offset"><span class="visually-hidden">YouTube</span></a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+        </div>
+
+        <div class="grid-inner-full menus">
+            <nav role="navigation" aria-labelledby="block-about-menu-menu" id="block-about-menu" class="block block-menu navigation menu--footer">
+      
+  <h5 id="block-about-menu-menu">About</h5>
+  
+
+        
+              <ul class="menu reset f-size-15 lh-2">
+                    <li class="menu-item">
+        <a href="/about/media" class="d-inline-block outline-offset" data-drupal-link-system-path="node/71">Media</a>
+              </li>
+                <li class="menu-item">
+        <a href="/about/brand-assets" class="d-inline-block outline-offset" data-drupal-link-system-path="node/64">Brand Assets</a>
+              </li>
+                <li class="menu-item">
+        <a href="/about/jobs-careers" class="d-inline-block outline-offset" data-drupal-link-system-path="node/72">Jobs &amp; Careers</a>
+              </li>
+                <li class="menu-item">
+        <a href="/communityimpact" class="d-inline-block outline-offset" data-drupal-link-system-path="node/783">Community Impact</a>
+              </li>
+                <li class="menu-item">
+        <a href="/about/contact" class="d-inline-block outline-offset" data-drupal-link-system-path="node/497">Contact</a>
+              </li>
+                <li class="menu-item">
+        <a href="/about/official-resort-partners" class="d-inline-block outline-offset" data-drupal-link-system-path="node/470">Official Resort Partners</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+            <nav role="navigation" aria-labelledby="block-policies-menu-menu" id="block-policies-menu" class="block block-menu navigation menu--footer">
+      
+  <h5 id="block-policies-menu-menu">Policies</h5>
+  
+
+        
+              <ul class="menu reset f-size-15 lh-2">
+                    <li class="menu-item">
+        <a href="/policies/privacy-policy" class="d-inline-block outline-offset" data-drupal-link-system-path="node/73">Privacy Policy</a>
+              </li>
+                <li class="menu-item">
+        <a href="/policies/terms-conditions" class="d-inline-block outline-offset" data-drupal-link-system-path="node/75">Terms &amp; Conditions</a>
+              </li>
+                <li class="menu-item">
+        <a href="/policies/accessibility-policy" class="d-inline-block outline-offset" data-drupal-link-system-path="node/76">Accessibility Policy</a>
+              </li>
+                <li class="menu-item">
+        <a href="/policies/non-discrimination-policy" class="d-inline-block outline-offset" data-drupal-link-system-path="node/74">Non Discrimination Policy</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+        </div>
+
+    </div>
+</footer>
+
+                
+    <a href="/mountain/mountain-info/mountain-safety"
+       class="pos-fixed z-index-100 transition button outline icon mountain safety">
+        <span class="visually-hidden">Mountain</span> Safety
+    </a>
+
+
+</div>
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/15","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"lazy":{"lazysizes":{"lazyClass":"lazyload","loadedClass":"lazyloaded","loadingClass":"lazyloading","preloadClass":"lazypreload","errorClass":"lazyerror","autosizesClass":"lazyautosizes","srcAttr":"data-src","srcsetAttr":"data-srcset","sizesAttr":"data-sizes","minSize":40,"customMedia":[],"init":true,"expFactor":1.5,"hFac":0.8,"loadMode":2,"loadHidden":true,"ricTimeout":0,"throttleDelay":125,"plugins":{"object-fit":"object-fit\/ls.object-fit","parent-fit":"parent-fit\/ls.parent-fit"}},"placeholderSrc":"data:image\/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==","preferNative":false,"minified":true,"libraryPath":"\/libraries\/lazysizes"},"user":{"uid":0,"permissionsHash":"6f17d49a8d153cdffe82fb28bbbaf7e577922eebeaa5595ea31946cdb0b9edd0"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_ZShXSeutf5V7bFrP6nCgu7vPgcUVGUUbeCfL1rQgp8c.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=origin&amp;include=eJxLzNRPzIxPz8lPSszRyUmsqtQHETr5RZnpmXn6icnJ-UUpmfl5MAEIBQAglBRv"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-inview@1.1.2/jquery.inview.min.js"></script>
+<script src="/sites/default/files/js/js_GINOOTT65f_Xps-aAUkL67VXfG2XoX0wH8Z4M92KgKA.js?scope=footer&amp;delta=3&amp;language=en&amp;theme=origin&amp;include=eJxLzNRPzIxPz8lPSszRyUmsqtQHETr5RZnpmXn6icnJ-UUpmfl5MAEIBQAglBRv"></script>
+
+
+
+    <script type="text/javascript" id="chatbot-initials-script"
+            src="https://bots.getskitickets.com/widget/script-chatbot.js" data-server-url="https://bots.getskitickets.com/api" data-bot-id="017c2e7a-11c0-4f88-a991-f4a099e22c99"></script>
+
+</body>
+
+</html>
