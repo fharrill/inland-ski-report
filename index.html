@@ -66,7 +66,7 @@ h1 span{color:var(--rope)}
 .card[aria-pressed="true"]{border-color:var(--rope);box-shadow:inset 4px 0 0 var(--rope)}
 .card b{font:700 20px/1.1 var(--display)}
 .card .meta{font-size:13px;color:var(--muted);grid-column:1}
-.card .t{font:700 26px/1 var(--display);grid-row:1/3;grid-column:2;text-align:right;font-variant-numeric:tabular-nums}
+.card .t{font:700 26px/1 var(--display);grid-row:1/4;grid-column:2;text-align:right;font-variant-numeric:tabular-nums}
 .card .t small{display:block;font:500 12px/1.3 var(--body);color:var(--snow)}
 .board{margin-block:20px 40px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .board-head{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:end;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -106,6 +106,12 @@ h1 span{color:var(--rope)}
 .bar i{display:block;width:100%;background:var(--snow);border-radius:6px 6px 0 0}
 .day .sn{font:700 18px/1 var(--display);color:var(--snow);font-variant-numeric:tabular-nums}
 .day .sm{font-size:12px;color:var(--muted);line-height:1.35}
+.rep{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;padding:14px 20px;border-bottom:1px solid var(--line)}
+.rep h3{font:700 20px/1 var(--display);margin:0}
+.rep div span{display:block;font-size:13px;color:var(--muted)}
+.rep div strong{font:700 24px/1.15 var(--display);font-variant-numeric:tabular-nums}
+.rep p{margin:0;font-size:13px;color:var(--muted);flex-basis:100%}
+.card .rd{font-size:13px;color:var(--ink);grid-column:1}
 .roads{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .roads h3{font:700 20px/1 var(--display);margin:0 0 6px}
 .roads p{margin:0 0 8px;font-size:14px;color:var(--muted)}
@@ -154,7 +160,7 @@ footer{font-size:13px;color:var(--muted);padding-block:0 32px}
   <section class="board" id="board" aria-live="polite"></section>
 </main>
 <footer class="wrap">
-  Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> model forecast at the chosen elevation, not resort-reported snow totals. Snowfall uses the National Weather Service forecasters' snow forecast for each day it covers. Other days use a weighted blend of four models (National Blend, European, Canadian, GFS), with rain separated out by wet-bulb temperature and wetter, denser snow near freezing. Check each area's site for official lift and grooming reports. Basemap © Esri and contributors. Distances are straight-line miles.
+  Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> model forecast at the chosen elevation, not resort-reported snow totals. Snowfall uses the National Weather Service forecasters' snow forecast for each day it covers. Other days use a weighted blend of four models (National Blend, European, Canadian, GFS), with rain separated out by wet-bulb temperature and wetter, denser snow near freezing. Resort-reported base and summit depths are read from each area's own snow report page every 2 hours, where the area publishes one. Check each area's site for official lift and grooming reports. Basemap © Esri and contributors. Distances are straight-line miles.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -178,7 +184,7 @@ const AREAS=[
   route:'Mission Ridge Rd from Wenatchee. From the west: US 97 Blewett Pass or US 2 Stevens Pass.',roads:[WSDOT_PASS,WSDOT_MAP]},
  {id:'leavenworth',name:'Leavenworth Ski Hill',state:'WA',lat:47.6100,lon:-120.6700,base:1750,top:2150,site:'https://skileavenworth.com',cams:'https://skileavenworth.com/webcams',
   route:'US 2 to Leavenworth, then Ski Hill Dr. From the west over Stevens Pass.',roads:[WSDOT_PASS,WSDOT_MAP]},
- {id:'echo',name:'Echo Valley',state:'WA',lat:47.8858,lon:-120.0636,base:2000,top:3000,site:'https://echovalley.org/',cams:null,
+ {id:'echo',name:'Echo Valley',state:'WA',lat:47.8858,lon:-120.0636,base:2000,top:3000,site:'https://skiechovalley.com/',cams:'https://skiechovalley.com/webcams',
   route:'US 97A / SR 150 to Chelan, then Boyd Rd north of town.',roads:[WSDOT_MAP]},
  {id:'schweitzer',name:'Schweitzer',state:'ID',lat:48.3678,lon:-116.6228,base:4000,top:6400,site:'https://schweitzer.com',cams:'https://schweitzer.com/mountain-info/webcam',
   route:'US 95 to Sandpoint, then Schweitzer Mountain Rd (9 miles, switchbacks).',roads:[ID511]},
@@ -279,7 +285,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem('isr.'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('isr.'+k,v)}catch(e){}}};
 
-let data={}, selected=store.get('sel')||'mtspokane', range=store.get('range')||'3', origin=null, markers={};
+let data={}, report=null, selected=store.get('sel')||'mtspokane', range=store.get('range')||'3', origin=null, markers={};
 
 /* ---------- controls ---------- */
 $('#from').innerHTML=TOWNS.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join('')+'<option value="me" hidden>My location</option>';
@@ -316,6 +322,7 @@ async function load(){
     const sp=new URLSearchParams({latitude:p.get('latitude'),longitude:p.get('longitude'),elevation:p.get('elevation'),
       hourly:'temperature_2m,relative_humidity_2m,precipitation',models:MODELS.map(m=>m[0]).join(','),
       temperature_unit:'fahrenheit',precipitation_unit:'inch',timezone:'auto',forecast_days:'7',past_days:'1'});
+    loadReport();
     const [r,rs]=await Promise.all([fetch(base+p),fetch(base+sp).catch(()=>null)]);
     if(!r.ok) throw new Error('HTTP '+r.status);
     let j=await r.json(); if(!Array.isArray(j)) j=[j];
@@ -331,6 +338,15 @@ async function load(){
   }
   render();
 }
+/* Resort-reported depths: scraped every 2 hours by .github/workflows/snow-report.yml into
+   snow-report.json on this site (resort sites don't allow the page to fetch them directly). */
+async function loadReport(){
+  try{const r=await fetch('snow-report.json',{cache:'no-cache'}); if(!r.ok) throw new Error(r.status); report=await r.json();}
+  catch(e){ if(!report) report={error:true}; }
+  scheduleRender();
+}
+const repOf=id=>report&&report.areas?report.areas[id]:null;
+const repIn=v=>v?v.text:'–';
 function digest(d,s){
   const c=d.current, h=d.hourly, dl=d.daily, hu=d.hourly_units, du=d.daily_units, cu=d.current_units;
   const hourKey=c.time.slice(0,13)+':00'; let hi=h.time.indexOf(hourKey); if(hi<0) hi=h.time.findIndex(t=>t>c.time)-1;
@@ -378,6 +394,7 @@ function renderList(){
   const card=({a,d,mi})=>`<button class="card" type="button" data-id="${a.id}" aria-pressed="${a.id===selected}">
      <b>${esc(a.name)}</b>
      <span class="meta">${Math.round(mi)} mi · ${d?esc(WMO[d.code]||'—'):'—'} · ${d?esc(Math.round(d.wind))+' mph':''}</span>
+     ${(()=>{const r=repOf(a.id);return r&&r.found?`<span class="rd">Resort report: base ${esc(repIn(r.base))}${r.summit?` · summit ${esc(repIn(r.summit))}`:''}</span>`:'';})()}
      <span class="t">${d?esc(deg(d.temp)):'–'}<small>${d?esc(fmtIn(d.snow3))+' next 3 days':''}</small></span></button>`;
   const html=s==='dist'||s==='name'
     ? GROUPS.filter(([st])=>rows.some(r=>r.a.state===st)).map(([st,lab])=>`<div class="group">${lab}</div>`+rows.filter(r=>r.a.state===st).map(card).join('')).join('')
@@ -404,7 +421,7 @@ function renderBoard(){
     body=`<div class="now">
       <div class="now-big"><div class="temp">${esc(deg(d.temp))}</div><div class="cond">${esc(WMO[d.code]||'—')}${d.snowNow>0?' · snowing':''}</div>
         <div class="feel">Feels like ${esc(deg(d.feels))} at ${Math.round(d.elev).toLocaleString()} ft</div></div>
-      <div class="stats">${stats.map(([k,v])=>`<div class="stat"><span>${k}</span><strong>${esc(v)}</strong></div>`).join('')}</div></div>
+      <div class="stats">${stats.map(([k,v])=>`<div class="stat"><span>${k}</span><strong>${esc(v)}</strong></div>`).join('')}</div></div><!--rep-->
     <div class="fc-head"><h3>${n}-day forecast</h3>
       <div class="seg" role="group" aria-label="Forecast length"><button type="button" data-range="3" aria-pressed="${n===3}">3 days</button><button type="button" data-range="7" aria-pressed="${n===7}">7 days</button></div></div>
     <div class="totals">${(()=>{
@@ -420,13 +437,27 @@ function renderBoard(){
       <div class="wx">${esc(dayLabel(x.code,x.snow))}</div><div class="hl"><span class="hi">${esc(deg(x.hi))}</span> / <span class="lo">${esc(deg(x.lo))}</span></div>
       <div class="bar" title="${esc(fmtIn(x.snow))} snow"><i style="height:${Math.min(100,(x.snow||0)/max*100).toFixed(0)}%"></i></div>
       <div class="sn">${esc(fmtIn(x.snow))}</div><div class="sm">${x.src==='nws'?'NWS':'Model blend'}${x.src==='models'&&x.sMax!=null&&x.sMax-x.sMin>=0.5?` · range ${esc(fmtIn(x.sMin))}–${esc(fmtIn(x.sMax))}`:''}</div><div class="sm">${esc(x.pop??'–')}% precip<br>Wind ${esc(Math.round(x.wind))}, gusts ${esc(Math.round(x.gust))}</div></div>`}).join('')}</div>`;
-  } else body=`<p class="totals" style="padding:20px">Forecast not loaded yet.</p>`;
+  } else body=`<!--rep--><p class="totals" style="padding:20px">Forecast not loaded yet.</p>`;
   $('#board').innerHTML=`<div class="board-head"><div><h2>${esc(a.name)}</h2>
       <p>${STATES[a.state]} · base ${a.base.toLocaleString()} ft, summit ${a.top.toLocaleString()} ft · ${Math.round(mi)} mi from ${esc(origin.name)}</p></div>
-      <div class="links">${links}</div></div>${body}
+      <div class="links">${links}</div></div>${body.replace('<!--rep-->',()=>repHtml(a))}
     <div class="roads"><div><h3>Getting there</h3><p>${esc(a.route)}</p></div>
       <div><h3>Road conditions</h3><p>Check pass reports and traction requirements before you leave. Call 511 from the road in WA, ID and MT.</p>
       <div class="links">${a.roads.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join('')}</div></div></div>`;
+}
+function repHtml(a){
+  const r=repOf(a.id), link=`<a href="${r&&r.source?esc(r.source):a.site}" target="_blank" rel="noopener">${esc(a.name)}'s ${r&&r.source?'snow report':'site'}</a>`;
+  if(!report) return `<div class="rep"><h3>Resort report</h3><p>Loading reported snow depths…</p></div>`;
+  if(report.error) return `<div class="rep"><h3>Resort report</h3><p>Reported snow depths are unavailable right now. See ${link}.</p></div>`;
+  if(!r) return `<div class="rep"><h3>Resort report</h3><p>${esc(a.name)} doesn't publish its snow depths in a form this app can read. See ${link}.</p></div>`;
+  const cells=[['Base depth',r.base],['Summit depth',r.summit],['New snow, 24 h',r.new24]].filter(([k,v])=>v||k!=='Summit depth'||r.base==null);
+  const notes=[];
+  if(!r.found) notes.push('No depths posted yet.');
+  if(a.id==='targhee') notes.push('Grand Targhee reports a single settled depth.');
+  if(a.id==='mission'&&r.summit&&r.summit.text===(r.base&&r.base.text)) notes.push('Mission Ridge reports the same depth range at every elevation.');
+  if(r.closed) notes.push('The resort\'s page says it is closed for the season; figures may be left over from last season.');
+  notes.push((r.updated?`Resort's report time: ${esc(r.updated)}. `:'')+`From ${link}, checked every 2 hours.`+(r.error?' The last check failed, so these are the most recent figures read.':''));
+  return `<div class="rep"><h3>Resort report</h3>${cells.map(([k,v])=>`<div><span>${k}</span><strong>${esc(repIn(v))}</strong></div>`).join('')}<p>${notes.join(' ')}</p></div>`;
 }
 function render(){drawMap();renderList();renderBoard();}
 function select(id,scroll){selected=id;store.set('sel',id);render();if(scroll)$('#board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
