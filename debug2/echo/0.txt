@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conditions | Echo Valley Ski Area</title>
+<meta name="description" content="Current lift, tubing, trail and grooming status at Echo Valley Ski Area.">
+<link rel="icon" href="/images/favicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{echo:{cyan:'#08b7ed',navy:'#062c43',ink:'#263943',gold:'#cbb174',snow:'#f4f8fa'}}}}}</script>
+</head>
+<body data-page="conditions" class="bg-white text-echo-ink">
+<div id="site-header"></div>
+<main>
+<section class="relative min-h-[390px] overflow-hidden bg-echo-navy">
+ <img src="/images/poma(20-21).jpg" class="absolute inset-0 h-full w-full object-cover" alt="Echo Valley lift terrain">
+ <div class="absolute inset-0 bg-gradient-to-r from-echo-navy/95 via-echo-navy/65 to-echo-navy/15"></div>
+ <div class="relative mx-auto flex min-h-[390px] max-w-7xl items-end px-5 pb-16 pt-28 lg:px-8">
+  <div class="text-white"><p class="text-sm font-black uppercase tracking-[.3em] text-echo-cyan">Mountain Report</p><h1 class="mt-3 text-5xl font-black uppercase leading-none sm:text-7xl">Conditions</h1><p class="mt-5 max-w-2xl text-lg text-white/80">Current lift, tubing, trail and grooming status. Data below comes directly from Echo Valley's existing mountain-status system.</p></div>
+ </div>
+</section>
+<section class="relative z-10 -mt-8 px-5"><div class="mx-auto grid max-w-7xl gap-px overflow-hidden bg-slate-200 shadow-xl md:grid-cols-3">
+ <a href="#lifts" class="bg-white p-6"><p class="text-xs font-black uppercase tracking-widest text-slate-500">Operations</p><p id="liftSummary" class="mt-2 text-2xl font-black text-echo-navy">Loading lifts…</p></a>
+ <a href="#runs" class="bg-white p-6"><p class="text-xs font-black uppercase tracking-widest text-slate-500">Terrain</p><p id="runSummary" class="mt-2 text-2xl font-black text-echo-navy">Loading trails…</p></a>
+ <a href="/webcams" class="bg-echo-cyan p-6 text-echo-navy"><p class="text-xs font-black uppercase tracking-widest">Live look</p><p class="mt-2 text-2xl font-black">View Webcams →</p></a>
+</div></section>
+<section id="lifts" class="px-5 py-20 lg:px-8"><div class="mx-auto max-w-7xl">
+ <div class="mb-8 flex flex-wrap items-end justify-between gap-5"><div><p class="text-sm font-black uppercase tracking-[.25em] text-echo-cyan">What's running</p><h2 class="mt-2 text-4xl font-black uppercase text-echo-navy sm:text-5xl">Lifts & Tubing</h2></div><p class="max-w-xl text-sm text-slate-500">Status is maintained through the existing Echo Valley admin system.</p></div>
+ <div id="liftCards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5"><div class="col-span-full bg-echo-snow p-8">Loading lift status…</div></div>
+</div></section>
+<section id="runs" class="bg-echo-snow px-5 py-20 lg:px-8"><div class="mx-auto max-w-7xl">
+ <div class="mb-8"><p class="text-sm font-black uppercase tracking-[.25em] text-echo-cyan">Terrain report</p><h2 class="mt-2 text-4xl font-black uppercase text-echo-navy sm:text-5xl">Trail Status</h2><div class="mt-5 flex flex-wrap gap-3 text-sm font-bold"><span class="bg-white px-4 py-2">O · Open, not groomed</span><span class="bg-white px-4 py-2">AM · Groomed this morning</span><span class="bg-white px-4 py-2">PM · Groomed last night</span></div></div>
+ <div class="overflow-hidden bg-white shadow-sm"><div class="hidden grid-cols-[80px_1fr_150px_180px] bg-echo-navy px-6 py-4 text-xs font-black uppercase tracking-widest text-white md:grid"><div>Level</div><div>Trail</div><div>Status</div><div>Grooming</div></div><div id="runRows"><div class="p-8">Loading trail status…</div></div></div>
+</div></section>
+<section class="px-5 py-20 lg:px-8"><div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
+ <a href="/webcams" class="group min-h-64 bg-echo-navy p-8 text-white"><p class="text-sm font-black uppercase tracking-widest text-echo-cyan">Right now</p><h3 class="mt-4 text-3xl font-black uppercase">Check the webcams</h3><p class="mt-4 text-white/65">See current views from the Base and Poma cameras.</p><p class="mt-8 font-black">VIEW CAMERAS →</p></a>
+ <a href="/overview#trail-map" class="group min-h-64 border border-slate-200 p-8"><p class="text-sm font-black uppercase tracking-widest text-echo-cyan">Know the hill</p><h3 class="mt-4 text-3xl font-black uppercase text-echo-navy">Trail map</h3><p class="mt-4 text-slate-600">Review lifts, terrain, tubing and base facilities.</p><p class="mt-8 font-black text-echo-navy">VIEW MAP →</p></a>
+ <a href="/schedule" class="group min-h-64 border border-slate-200 p-8"><p class="text-sm font-black uppercase tracking-widest text-echo-cyan">Plan ahead</p><h3 class="mt-4 text-3xl font-black uppercase text-echo-navy">Hours & schedule</h3><p class="mt-4 text-slate-600">Check operating dates, hours and upcoming events.</p><p class="mt-8 font-black text-echo-navy">VIEW SCHEDULE →</p></a>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="/js/site.js"></script>
+<script>
+const lifts=['Rope Tow #1','Rope Tow #2','Rope Tow #3','Poma','Tubing Hill'];
+const trails=[['blue','Rope Tow #1'],['green','Rope Tow #2'],['blue','Rope Tow #3'],['blue','Bowl'],['black','SunnySide'],['blue','Face'],['black','Valley'],['green','Ridge']];
+const clean=s=>(s||'').trim();
+const pill=s=>clean(s).toLowerCase()==='open'?'bg-emerald-100 text-emerald-800':'bg-slate-200 text-slate-600';
+function csv(text){return text.trim().split(/\r?\n/)[0].split(',').map(clean)}
+async function loadLifts(){try{let r=await fetch('/admin/lift_status.csv?v='+Date.now());if(!r.ok)throw 0;let d=csv(await r.text());let open=0;document.querySelector('#liftCards').innerHTML=lifts.map((name,i)=>{let s=d[i]||'N/A';if(s.toLowerCase()==='open')open++;return `<article class="border border-slate-200 bg-white p-6"><div class="mb-8 h-2 w-12 ${s.toLowerCase()==='open'?'bg-emerald-500':'bg-slate-300'}"></div><h3 class="text-xl font-black text-echo-navy">${name}</h3><span class="mt-5 inline-block rounded-full px-3 py-1 text-sm font-black ${pill(s)}">${s}</span></article>`}).join('');document.querySelector('#liftSummary').textContent=`${open} of ${lifts.length} open`;}catch(e){document.querySelector('#liftCards').innerHTML='<div class="col-span-full bg-rose-50 p-6 text-rose-800">Mountain status is temporarily unavailable.</div>';document.querySelector('#liftSummary').textContent='Status unavailable';}}
+async function loadRuns(){try{let r=await fetch('/admin/run_status.csv?v='+Date.now());if(!r.ok)throw 0;let d=csv(await r.text()),open=0,groomed=0;document.querySelector('#runRows').innerHTML=trails.map((t,i)=>{let s=d[i*2]||'N/A',g=d[i*2+1]||'N/A';if(s.toLowerCase()==='open')open++;if(['am','pm'].includes(g.toLowerCase()))groomed++;let color=t[0]==='green'?'bg-emerald-500':t[0]==='blue'?'bg-blue-600':'bg-black';return `<div class="grid gap-3 border-b border-slate-100 px-6 py-5 last:border-0 md:grid-cols-[80px_1fr_150px_180px] md:items-center"><div><span class="inline-block h-4 w-4 ${color} ${t[0]==='black'?'rotate-45':''}" aria-label="${t[0]} difficulty"></span></div><div class="text-lg font-black text-echo-navy">${t[1]}</div><div><span class="rounded-full px-3 py-1 text-sm font-black ${pill(s)}">${s}</span></div><div><span class="text-xs font-black uppercase text-slate-400 md:hidden">Grooming · </span><span class="font-bold">${g}</span></div></div>`}).join('');document.querySelector('#runSummary').textContent=`${open} open · ${groomed} groomed`;}catch(e){document.querySelector('#runRows').innerHTML='<div class="p-6 text-rose-800">Trail status is temporarily unavailable.</div>';document.querySelector('#runSummary').textContent='Status unavailable';}}
+loadLifts();loadRuns();
+</script>
+</body></html>

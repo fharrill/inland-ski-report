@@ -1,0 +1,17 @@
+User-agent: *
+Disallow: /email/
+Disallow: /email-signup-footer
+Disallow: /employee
+Disallow: /adp-portal
+Disallow: /contact-summary
+Disallow: /cms-links
+Disallow: /email
+Disallow: /employee
+Disallow: /footer
+Disallow: /header
+Disallow: /navigation-crawl
+Disallow: /seo/blogs
+Disallow: /thank-you
+
+Sitemap: https://www.jacksonhole.com/sitemap.xml
+
