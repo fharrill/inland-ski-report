@@ -6,9 +6,7 @@ const SITES={mtspokane:'https://mtspokane.com',n49:'https://ski49n.com',bluewood
 const UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
 const get=async u=>{try{const r=await fetch(u,{headers:{'User-Agent':UA,Accept:'text/html,application/json,*/*'},redirect:'follow',signal:AbortSignal.timeout(20000)});return {status:r.status,url:r.url,body:await r.text()};}catch(e){return {status:0,url:u,body:String(e)};}};
 const out={};
-const EXTRA={mtspokane:['https://www.mtspokane.com/conditions'],n49:['https://ski49n.com/mountain-info/expanded-conditions'],
- schweitzer:['https://v4.mtnfeed.com/static/js/main.js'],jackson:['https://www.jacksonhole.com/mountain-report.html','https://www.jacksonhole.com/winter-mountain-report.html','https://www.jacksonhole.com/conditions'],
- echo:['https://skiechovalley.com/'],leavenworth:['https://skileavenworth.com/','https://www.skileavenworth.com/']};
+const EXTRA={echo:['https://skiechovalley.com/conditions'],jackson:['https://www.jacksonhole.com/sitemap.xml','https://www.jacksonhole.com/robots.txt']};
 await mkdir('debug2',{recursive:true});
 const out2={};
 for(const [id,list] of Object.entries(EXTRA)){ out2[id]=[]; await mkdir('debug2/'+id,{recursive:true});
