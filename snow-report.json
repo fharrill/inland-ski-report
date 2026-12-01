@@ -1,0 +1,129 @@
+{
+ "generated": "2026-12-01T03:51:08.890Z",
+ "areas": {
+  "mtspokane": {
+   "base": null,
+   "summit": null,
+   "new24": null,
+   "updated": null,
+   "found": false,
+   "source": "https://www.mtspokane.com/conditions"
+  },
+  "49n": {
+   "base": null,
+   "summit": null,
+   "new24": {
+    "in": 3,
+    "text": "3\""
+   },
+   "updated": "11/30/26 at 11:59am",
+   "found": false,
+   "source": "https://ski49n.com/mountain-info/expanded-conditions"
+  },
+  "bluewood": {
+   "base": {
+    "in": 5,
+    "text": "5\""
+   },
+   "summit": {
+    "in": 9,
+    "text": "9\""
+   },
+   "new24": {
+    "in": 2,
+    "text": "2\""
+   },
+   "updated": "November 23, 2026 (11:28 a.m.)",
+   "found": true,
+   "source": "https://bluewood.com/conditions"
+  },
+  "loup": {
+   "found": false,
+   "source": "https://skitheloup.org/mountain/conditions-weather/",
+   "error": "fetch failed"
+  },
+  "mission": {
+   "base": {
+    "in": 18,
+    "text": "<18\""
+   },
+   "summit": {
+    "in": 18,
+    "text": "<18\""
+   },
+   "new24": {
+    "in": 5,
+    "text": "5\""
+   },
+   "updated": "7:51:12, 2026-11-30",
+   "found": true,
+   "source": "https://www.missionridge.com/mountain-report/"
+  },
+  "silver": {
+   "base": {
+    "in": 3,
+    "text": "3\""
+   },
+   "summit": {
+    "in": 6,
+    "text": "6\""
+   },
+   "new24": {
+    "in": 0,
+    "text": "0\""
+   },
+   "updated": null,
+   "found": true,
+   "source": "https://silvermt.com/snow-report/"
+  },
+  "lookout": {
+   "base": {
+    "in": 2,
+    "text": "2\""
+   },
+   "summit": {
+    "in": 12,
+    "text": "12\""
+   },
+   "new24": {
+    "in": 2,
+    "text": "2\""
+   },
+   "updated": "2026-11-30 19:21:00",
+   "found": true,
+   "source": "https://skilookout.com/snow-report/"
+  },
+  "snowking": {
+   "base": {
+    "in": 10,
+    "text": "10\""
+   },
+   "summit": {
+    "in": 20,
+    "text": "20\""
+   },
+   "new24": {
+    "in": 0,
+    "text": "0\""
+   },
+   "updated": null,
+   "closed": true,
+   "found": true,
+   "source": "https://snowkingmountain.com/mountain/conditions/"
+  },
+  "targhee": {
+   "base": {
+    "in": 30,
+    "text": "30\""
+   },
+   "summit": null,
+   "new24": {
+    "in": 3,
+    "text": "3\""
+   },
+   "updated": "8:12pm MST",
+   "found": true,
+   "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
+  }
+ }
+}
