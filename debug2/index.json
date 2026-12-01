@@ -1,0 +1,68 @@
+{
+ "mtspokane": [
+  {
+   "i": 0,
+   "status": 200,
+   "url": "https://www.mtspokane.com/conditions",
+   "len": 183678
+  }
+ ],
+ "n49": [
+  {
+   "i": 0,
+   "status": 200,
+   "url": "https://ski49n.com/mountain-info/expanded-conditions",
+   "len": 30294
+  }
+ ],
+ "schweitzer": [
+  {
+   "i": 0,
+   "status": 200,
+   "url": "https://v4.mtnfeed.com/static/js/main.js",
+   "len": 819155
+  }
+ ],
+ "jackson": [
+  {
+   "i": 0,
+   "status": 404,
+   "url": "https://www.jacksonhole.com/mountain-report.html",
+   "len": 10206
+  },
+  {
+   "i": 1,
+   "status": 404,
+   "url": "https://www.jacksonhole.com/winter-mountain-report.html",
+   "len": 10206
+  },
+  {
+   "i": 2,
+   "status": 404,
+   "url": "https://www.jacksonhole.com/conditions",
+   "len": 10206
+  }
+ ],
+ "echo": [
+  {
+   "i": 0,
+   "status": 200,
+   "url": "https://skiechovalley.com/",
+   "len": 10586
+  }
+ ],
+ "leavenworth": [
+  {
+   "i": 0,
+   "status": 403,
+   "url": "https://skileavenworth.com/",
+   "len": 5654
+  },
+  {
+   "i": 1,
+   "status": 403,
+   "url": "https://www.skileavenworth.com/",
+   "len": 5658
+  }
+ ]
+}
