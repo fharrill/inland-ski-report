@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T20:52:37.905Z",
+ "generated": "2026-12-05T03:39:59.791Z",
  "areas": {
   "mtspokane": {
    "base": null,
@@ -55,7 +55,7 @@
     "in": 4,
     "text": "4\""
    },
-   "updated": "12:52:46, 2026-12-04",
+   "updated": "7:40:08, 2026-12-04",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
@@ -121,7 +121,7 @@
     "in": 1,
     "text": "1\""
    },
-   "updated": "1:42pm MST",
+   "updated": "8:12pm MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
