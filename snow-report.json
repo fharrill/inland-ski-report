@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T03:39:59.791Z",
+ "generated": "2026-12-05T13:22:58.174Z",
  "areas": {
   "mtspokane": {
    "base": null,
@@ -55,7 +55,7 @@
     "in": 4,
     "text": "4\""
    },
-   "updated": "7:40:08, 2026-12-04",
+   "updated": "5:23:06, 2026-12-05",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
@@ -89,7 +89,7 @@
     "in": 2,
     "text": "2\""
    },
-   "updated": "2026-12-04 16:57:30",
+   "updated": "2026-12-05 04:19:51",
    "found": true,
    "source": "https://skilookout.com/snow-report/"
   },
@@ -121,7 +121,7 @@
     "in": 1,
     "text": "1\""
    },
-   "updated": "8:12pm MST",
+   "updated": "6:12am MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
