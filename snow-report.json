@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-09T21:03:00.463Z",
+ "generated": "2026-12-10T10:27:05.469Z",
  "areas": {
   "mtspokane": {
    "base": {
-    "in": 2,
-    "text": "2\""
+    "in": 4,
+    "text": "4\""
    },
    "summit": {
-    "in": 8,
-    "text": "8\""
+    "in": 12,
+    "text": "12\""
    },
    "new24": {
-    "in": 1,
-    "text": "1\""
+    "in": 3,
+    "text": "3\""
    },
    "updated": null,
    "found": true,
@@ -25,7 +25,7 @@
     "in": 4,
     "text": "4\""
    },
-   "updated": "12/09/26 at 9:49am",
+   "updated": "12/09/26 at 1:07pm",
    "found": false,
    "source": "https://ski49n.com/mountain-info/expanded-conditions"
   },
@@ -47,9 +47,12 @@
    "source": "https://bluewood.com/conditions"
   },
   "loup": {
+   "base": null,
+   "summit": null,
+   "new24": null,
+   "updated": null,
    "found": false,
-   "source": "https://skitheloup.org/mountain/conditions-weather/",
-   "error": "fetch failed"
+   "source": "https://skitheloup.org/mountain/conditions-weather/"
   },
   "mission": {
    "base": {
@@ -64,7 +67,7 @@
     "in": 2,
     "text": "2\""
    },
-   "updated": "1:03:09, 2026-12-09",
+   "updated": "2:27:07, 2026-12-10",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
@@ -86,20 +89,11 @@
    "source": "https://silvermt.com/snow-report/"
   },
   "lookout": {
-   "base": {
-    "in": 3.5,
-    "text": "3.5\""
-   },
-   "summit": {
-    "in": 14,
-    "text": "14\""
-   },
-   "new24": {
-    "in": 4,
-    "text": "4\""
-   },
-   "updated": "2026-12-09 17:39:51",
-   "found": true,
+   "base": null,
+   "summit": null,
+   "new24": null,
+   "updated": null,
+   "found": false,
    "source": "https://skilookout.com/snow-report/"
   },
   "snowking": {
@@ -130,7 +124,7 @@
     "in": 1,
     "text": "1\""
    },
-   "updated": "1:42pm MST",
+   "updated": "3:12am MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
