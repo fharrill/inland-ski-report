@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T10:27:05.469Z",
+ "generated": "2026-12-11T05:54:12.194Z",
  "areas": {
   "mtspokane": {
    "base": {
@@ -25,7 +25,7 @@
     "in": 4,
     "text": "4\""
    },
-   "updated": "12/09/26 at 1:07pm",
+   "updated": "12/10/26 at 5:19am",
    "found": false,
    "source": "https://ski49n.com/mountain-info/expanded-conditions"
   },
@@ -52,7 +52,8 @@
    "new24": null,
    "updated": null,
    "found": false,
-   "source": "https://skitheloup.org/mountain/conditions-weather/"
+   "source": "https://skitheloup.org/mountain/conditions-weather/",
+   "error": "fetch failed"
   },
   "mission": {
    "base": {
@@ -64,10 +65,10 @@
     "text": "20\""
    },
    "new24": {
-    "in": 2,
-    "text": "2\""
+    "in": 0,
+    "text": "0\""
    },
-   "updated": "2:27:07, 2026-12-10",
+   "updated": "9:54:20, 2026-12-10",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
@@ -77,23 +78,32 @@
     "text": "3\""
    },
    "summit": {
-    "in": 9,
-    "text": "9\""
+    "in": 10,
+    "text": "10\""
    },
    "new24": {
-    "in": 2,
-    "text": "2\""
+    "in": 0,
+    "text": "0\""
    },
    "updated": null,
    "found": true,
    "source": "https://silvermt.com/snow-report/"
   },
   "lookout": {
-   "base": null,
-   "summit": null,
-   "new24": null,
-   "updated": null,
-   "found": false,
+   "base": {
+    "in": 4,
+    "text": "4\""
+   },
+   "summit": {
+    "in": 17,
+    "text": "17\""
+   },
+   "new24": {
+    "in": 4,
+    "text": "4\""
+   },
+   "updated": "2026-12-11 05:52:08",
+   "found": true,
    "source": "https://skilookout.com/snow-report/"
   },
   "snowking": {
@@ -116,15 +126,15 @@
   },
   "targhee": {
    "base": {
-    "in": 35,
-    "text": "35\""
+    "in": 37,
+    "text": "37\""
    },
    "summit": null,
    "new24": {
-    "in": 1,
-    "text": "1\""
+    "in": 3,
+    "text": "3\""
    },
-   "updated": "3:12am MST",
+   "updated": "10:42pm MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
