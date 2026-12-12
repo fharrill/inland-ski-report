@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-11T23:33:57.321Z",
+ "generated": "2026-12-12T14:50:30.460Z",
  "areas": {
   "mtspokane": {
    "base": {
-    "in": 4,
-    "text": "4\""
+    "in": 5,
+    "text": "5\""
    },
    "summit": {
-    "in": 12,
-    "text": "12\""
+    "in": 13,
+    "text": "13\""
    },
    "new24": {
-    "in": 3,
-    "text": "3\""
+    "in": 1,
+    "text": "1\""
    },
    "updated": null,
    "found": true,
@@ -31,7 +31,7 @@
     "in": 0,
     "text": "0\""
    },
-   "updated": "12/11/26 at 11:42am",
+   "updated": "12/12/26 at 4:31am",
    "found": true,
    "source": "https://ski49n.com/mountain-info/expanded-conditions"
   },
@@ -71,10 +71,10 @@
     "text": "20\""
    },
    "new24": {
-    "in": 1.5,
-    "text": "1.5\""
+    "in": 0,
+    "text": "0\""
    },
-   "updated": "3:34:05, 2026-12-11",
+   "updated": "6:50:38, 2026-12-12",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
@@ -84,12 +84,12 @@
     "text": "6\""
    },
    "summit": {
-    "in": 15,
-    "text": "15\""
+    "in": 18,
+    "text": "18\""
    },
    "new24": {
-    "in": 3,
-    "text": "3\""
+    "in": 6,
+    "text": "6\""
    },
    "updated": null,
    "found": true,
@@ -105,10 +105,10 @@
     "text": "18\""
    },
    "new24": {
-    "in": 9,
-    "text": "9\""
+    "in": 3,
+    "text": "3\""
    },
-   "updated": "2026-12-11 23:00:07",
+   "updated": "2026-12-12 14:20:37",
    "found": true,
    "source": "https://skilookout.com/snow-report/"
   },
@@ -131,15 +131,15 @@
   },
   "targhee": {
    "base": {
-    "in": 37,
-    "text": "37\""
+    "in": 44,
+    "text": "44\""
    },
    "summit": null,
    "new24": {
-    "in": 3,
-    "text": "3\""
+    "in": 9,
+    "text": "9\""
    },
-   "updated": "4:12pm MST",
+   "updated": "7:12am MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
