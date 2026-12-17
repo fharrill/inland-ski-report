@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T13:08:47.403Z",
+ "generated": "2026-12-17T19:01:45.531Z",
  "areas": {
   "mtspokane": {
    "base": {
@@ -11,8 +11,8 @@
     "text": "13\""
    },
    "new24": {
-    "in": 0,
-    "text": "0\""
+    "in": 3,
+    "text": "3\""
    },
    "updated": null,
    "found": true,
@@ -37,18 +37,18 @@
   },
   "bluewood": {
    "base": {
-    "in": 14,
-    "text": "14\""
+    "in": 15,
+    "text": "15\""
    },
    "summit": {
-    "in": 21,
-    "text": "21\""
+    "in": 22,
+    "text": "22\""
    },
    "new24": {
     "in": 2,
     "text": "2\""
    },
-   "updated": "December 16, 2026 (5:03 a.m.)",
+   "updated": "December 17, 2026 (5:21 a.m.)",
    "found": true,
    "source": "https://bluewood.com/conditions"
   },
@@ -67,29 +67,29 @@
     "text": "<12\""
    },
    "summit": {
-    "in": 20,
-    "text": "20\""
+    "in": 24,
+    "text": "24\""
    },
    "new24": {
-    "in": 0,
-    "text": "0\""
+    "in": 1,
+    "text": "1\""
    },
-   "updated": "5:08:55, 2026-12-17",
+   "updated": "11:01:57, 2026-12-17",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
   "silver": {
    "base": {
-    "in": 13,
-    "text": "13\""
+    "in": 15,
+    "text": "15\""
    },
    "summit": {
-    "in": 27,
-    "text": "27\""
+    "in": 30,
+    "text": "30\""
    },
    "new24": {
-    "in": 1,
-    "text": "1\""
+    "in": 4,
+    "text": "4\""
    },
    "updated": null,
    "found": true,
@@ -101,14 +101,14 @@
     "text": "9\""
    },
    "summit": {
-    "in": 21,
-    "text": "21\""
+    "in": 22,
+    "text": "22\""
    },
    "new24": {
-    "in": 5,
-    "text": "5\""
+    "in": 7,
+    "text": "7\""
    },
-   "updated": "2026-12-17 13:00:37",
+   "updated": "2026-12-17 16:11:36",
    "found": true,
    "source": "https://skilookout.com/snow-report/"
   },
@@ -131,15 +131,15 @@
   },
   "targhee": {
    "base": {
-    "in": 54,
-    "text": "54\""
+    "in": 51,
+    "text": "51\""
    },
    "summit": null,
    "new24": {
-    "in": 7,
-    "text": "7\""
+    "in": 0,
+    "text": "0\""
    },
-   "updated": "5:12am MST",
+   "updated": "11:42am MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
