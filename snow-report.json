@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T19:01:45.531Z",
+ "generated": "2026-12-17T23:38:54.090Z",
  "areas": {
   "mtspokane": {
    "base": {
@@ -31,7 +31,7 @@
     "in": 2,
     "text": "2\""
    },
-   "updated": "12/17/26 at 5:04am",
+   "updated": "12/17/26 at 2:09pm",
    "found": true,
    "source": "https://ski49n.com/mountain-info/expanded-conditions"
   },
@@ -63,8 +63,8 @@
   },
   "mission": {
    "base": {
-    "in": 12,
-    "text": "<12\""
+    "in": 15,
+    "text": "15\""
    },
    "summit": {
     "in": 24,
@@ -74,7 +74,7 @@
     "in": 1,
     "text": "1\""
    },
-   "updated": "11:01:57, 2026-12-17",
+   "updated": "3:39:02, 2026-12-17",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
@@ -139,7 +139,7 @@
     "in": 0,
     "text": "0\""
    },
-   "updated": "11:42am MST",
+   "updated": "4:12pm MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
