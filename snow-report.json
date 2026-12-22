@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-22T06:45:40.780Z",
+ "generated": "2026-12-22T15:54:12.855Z",
  "areas": {
   "mtspokane": {
    "base": {
-    "in": 20,
-    "text": "20\""
+    "in": 21,
+    "text": "21\""
    },
    "summit": {
     "in": 35,
     "text": "35\""
    },
    "new24": {
-    "in": 8,
-    "text": "8\""
+    "in": 1,
+    "text": "1\""
    },
    "updated": null,
    "found": true,
@@ -28,27 +28,27 @@
     "text": "30\""
    },
    "new24": {
-    "in": 7,
-    "text": "7\""
+    "in": 8,
+    "text": "8\""
    },
-   "updated": "12/21/26 at 5:42pm",
+   "updated": "12/22/26 at 4:35am",
    "found": true,
    "source": "https://ski49n.com/mountain-info/expanded-conditions"
   },
   "bluewood": {
    "base": {
-    "in": 34,
-    "text": "34\""
+    "in": 35,
+    "text": "35\""
    },
    "summit": {
-    "in": 42,
-    "text": "42\""
+    "in": 41,
+    "text": "41\""
    },
    "new24": {
     "in": 2,
     "text": "2\""
    },
-   "updated": "December 21, 2026 (5:11 a.m.)",
+   "updated": "December 22, 2026 (5:15 a.m.)",
    "found": true,
    "source": "https://bluewood.com/conditions"
   },
@@ -67,29 +67,29 @@
     "text": "20\""
    },
    "summit": {
-    "in": 34,
-    "text": "34\""
+    "in": 35,
+    "text": "35\""
    },
    "new24": {
-    "in": 13,
-    "text": "13\""
+    "in": 2,
+    "text": "2\""
    },
-   "updated": "10:45:48, 2026-12-21",
+   "updated": "7:54:23, 2026-12-22",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
   "silver": {
    "base": {
-    "in": 23,
-    "text": "23\""
+    "in": 28,
+    "text": "28\""
    },
    "summit": {
-    "in": 40,
-    "text": "40\""
+    "in": 47,
+    "text": "47\""
    },
    "new24": {
-    "in": 4,
-    "text": "4\""
+    "in": 13.5,
+    "text": "13.5\""
    },
    "updated": null,
    "found": true,
@@ -108,7 +108,7 @@
     "in": 12,
     "text": "12\""
    },
-   "updated": "2026-12-22 02:09:14",
+   "updated": "2026-12-22 13:15:46",
    "found": true,
    "source": "https://skilookout.com/snow-report/"
   },
@@ -136,10 +136,10 @@
    },
    "summit": null,
    "new24": {
-    "in": 1,
-    "text": "1\""
+    "in": 2,
+    "text": "2\""
    },
-   "updated": "11:42pm MST",
+   "updated": "8:42am MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
