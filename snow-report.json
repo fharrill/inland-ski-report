@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T19:00:27.526Z",
+ "generated": "2026-12-24T00:23:43.754Z",
  "areas": {
   "mtspokane": {
    "base": {
@@ -58,7 +58,8 @@
    "new24": null,
    "updated": null,
    "found": false,
-   "source": "https://skitheloup.org/mountain/conditions-weather/"
+   "source": "https://skitheloup.org/mountain/conditions-weather/",
+   "error": "fetch failed"
   },
   "mission": {
    "base": {
@@ -73,7 +74,7 @@
     "in": 0,
     "text": "0\""
    },
-   "updated": "11:00:30, 2026-12-23",
+   "updated": "4:23:53, 2026-12-23",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
@@ -87,19 +88,28 @@
     "text": "47\""
    },
    "new24": {
-    "in": 2,
-    "text": "2\""
+    "in": 0,
+    "text": "0\""
    },
    "updated": null,
    "found": true,
    "source": "https://silvermt.com/snow-report/"
   },
   "lookout": {
-   "base": null,
-   "summit": null,
-   "new24": null,
-   "updated": null,
-   "found": false,
+   "base": {
+    "in": 15,
+    "text": "15\""
+   },
+   "summit": {
+    "in": 28,
+    "text": "28\""
+   },
+   "new24": {
+    "in": 1,
+    "text": "1\""
+   },
+   "updated": "2026-12-23 13:05:27",
+   "found": true,
    "source": "https://skilookout.com/snow-report/"
   },
   "snowking": {
@@ -129,7 +139,7 @@
     "in": 9,
     "text": "9\""
    },
-   "updated": "11:12am MST",
+   "updated": "5:12pm MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
