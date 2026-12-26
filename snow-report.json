@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T18:53:16.089Z",
+ "generated": "2026-12-26T23:41:19.918Z",
  "areas": {
   "mtspokane": {
    "base": {
@@ -20,18 +20,18 @@
   },
   "49n": {
    "base": {
-    "in": 22,
-    "text": "22\""
+    "in": 25,
+    "text": "25\""
    },
    "summit": {
-    "in": 42,
-    "text": "42\""
+    "in": 46,
+    "text": "46\""
    },
    "new24": {
-    "in": 4,
-    "text": "4\""
+    "in": 7,
+    "text": "7\""
    },
-   "updated": "12/26/26 at 8:06am",
+   "updated": "12/26/26 at 1:32pm",
    "found": true,
    "source": "https://ski49n.com/mountain-info/expanded-conditions"
   },
@@ -58,8 +58,7 @@
    "new24": null,
    "updated": null,
    "found": false,
-   "source": "https://skitheloup.org/mountain/conditions-weather/",
-   "error": "fetch failed"
+   "source": "https://skitheloup.org/mountain/conditions-weather/"
   },
   "mission": {
    "base": {
@@ -71,10 +70,10 @@
     "text": "36\""
    },
    "new24": {
-    "in": 0,
-    "text": "0\""
+    "in": 3,
+    "text": "3\""
    },
-   "updated": "10:53:25, 2026-12-26",
+   "updated": "3:41:23, 2026-12-26",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
@@ -96,20 +95,11 @@
    "source": "https://silvermt.com/snow-report/"
   },
   "lookout": {
-   "base": {
-    "in": 19,
-    "text": "19\""
-   },
-   "summit": {
-    "in": 33,
-    "text": "33\""
-   },
-   "new24": {
-    "in": 8,
-    "text": "8\""
-   },
-   "updated": "2026-12-26 13:40:04",
-   "found": true,
+   "base": null,
+   "summit": null,
+   "new24": null,
+   "updated": null,
+   "found": false,
    "source": "https://skilookout.com/snow-report/"
   },
   "snowking": {
@@ -139,7 +129,7 @@
     "in": 8,
     "text": "8\""
    },
-   "updated": "11:42am MST",
+   "updated": "4:27pm MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
