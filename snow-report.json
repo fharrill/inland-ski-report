@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-27T13:20:42.697Z",
+ "generated": "2026-12-27T18:53:24.733Z",
  "areas": {
   "mtspokane": {
    "base": {
-    "in": 29,
-    "text": "29\""
+    "in": 32,
+    "text": "32\""
    },
    "summit": {
-    "in": 49,
-    "text": "49\""
+    "in": 55,
+    "text": "55\""
    },
    "new24": {
-    "in": 0,
-    "text": "0\""
+    "in": 8,
+    "text": "8\""
    },
    "updated": null,
    "found": true,
@@ -37,18 +37,18 @@
   },
   "bluewood": {
    "base": {
-    "in": 34,
-    "text": "34\""
+    "in": 37,
+    "text": "37\""
    },
    "summit": {
     "in": 40,
     "text": "40\""
    },
    "new24": {
-    "in": 2,
-    "text": "2\""
+    "in": 4,
+    "text": "4\""
    },
-   "updated": "December 26, 2026 (6:42 a.m.)",
+   "updated": "December 27, 2026 (5:21 a.m.)",
    "found": true,
    "source": "https://bluewood.com/conditions"
   },
@@ -67,14 +67,14 @@
     "text": "20\""
    },
    "summit": {
-    "in": 36,
-    "text": "36\""
+    "in": 38,
+    "text": "38\""
    },
    "new24": {
-    "in": 3,
-    "text": "3\""
+    "in": 5,
+    "text": "5\""
    },
-   "updated": "5:20:50, 2026-12-27",
+   "updated": "10:53:32, 2026-12-27",
    "found": true,
    "source": "https://www.missionridge.com/mountain-report/"
   },
@@ -88,8 +88,8 @@
     "text": "48\""
    },
    "new24": {
-    "in": 5,
-    "text": "5\""
+    "in": 3.5,
+    "text": "3.5\""
    },
    "updated": null,
    "found": true,
@@ -105,10 +105,10 @@
     "text": "36\""
    },
    "new24": {
-    "in": 3,
-    "text": "3\""
+    "in": 4,
+    "text": "4\""
    },
-   "updated": "2026-12-27 13:04:50",
+   "updated": "2026-12-27 13:31:18",
    "found": true,
    "source": "https://skilookout.com/snow-report/"
   },
@@ -131,15 +131,15 @@
   },
   "targhee": {
    "base": {
-    "in": 54,
-    "text": "54\""
+    "in": 49,
+    "text": "49\""
    },
    "summit": null,
    "new24": {
-    "in": 8,
-    "text": "8\""
+    "in": 2,
+    "text": "2\""
    },
-   "updated": "6:12am MST",
+   "updated": "11:41am MST",
    "found": true,
    "source": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
   }
